@@ -9,6 +9,7 @@
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/fonts.css">
   <link rel="stylesheet" href="./modernizacion.css">
+  <link rel="stylesheet" href="/contacto-chat.css">
   <style>
     .cover .cover-grid { display:block; min-height:0 }
     .cover .cover-copy { max-width:76rem; margin:auto; padding:clamp(2rem,7vw,7rem) clamp(1.25rem,6vw,5rem) }
@@ -41,6 +42,13 @@
     .historia-enlace { display:inline-block; padding:.75rem 1.15rem; margin-top:1.25rem; background:var(--deep); color:white; text-decoration:none }
     .historia-enlace:hover { text-decoration:underline }
     @media(max-width:650px){ .personal-inner { grid-template-columns:1fr } .personal figure { max-width:17rem } }
+    #autonomiza-chat-launch { display:none }
+    .empezamos { padding:clamp(3rem,7vw,7rem) max(6vw,1.25rem); color:var(--ink); background:var(--paper) }
+    .empezamos-inner { max-width:64rem; margin:auto }
+    .empezamos h2 { font-size:clamp(2rem,4vw,3.8rem) }
+    .empezamos p { max-width:62ch; margin-top:1rem }
+    .empezamos nav { display:flex; flex-wrap:wrap; gap:.3rem 1.5rem; margin-top:1rem }
+    .empezamos a { padding:.65rem 0; font-weight:600; text-underline-offset:.25em }
   </style>
 </head>
 <body>
@@ -101,5 +109,19 @@
       </div>
     </div>
   </section>
+  <section id="como-empezamos" class="empezamos" aria-labelledby="empezamos-titulo">
+    <div class="empezamos-inner">
+      <h2 id="empezamos-titulo">Cómo empezamos</h2>
+      <p>Cuéntame algo que te haya quitado tiempo esta semana. Si hablamos, te pediré que me enseñes cómo lo resolviste la última vez. Así podemos ver qué parte merece la pena cambiar y cuánto te ahorraría.</p>
+      <p>Si las cuentas salen, empezamos por una sola tarea. Para una tarea básica, la puesta en marcha parte de <strong>350 €</strong> y el mantenimiento, de <strong>49 €/mes</strong>. Un proceso completo lleva su propio presupuesto.</p>
+      <p><small>Importes sin IVA y sin permanencia. Si la tarea utiliza WhatsApp, las tarifas de Meta se pagan aparte.</small></p>
+      <nav aria-label="Contactar con Iván">
+        <a href="https://wa.me/34745041754">Escríbeme por WhatsApp</a>
+        <a href="mailto:hola@autonomiza.es">hola@autonomiza.es</a>
+        <a href="/#contacto" data-autonomiza-chat>Cuéntamelo en el formulario</a>
+      </nav>
+    </div>
+  </section>
+  <script src="/contacto-chat.js" defer></script>
 </body>
 </html>
