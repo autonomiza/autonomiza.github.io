@@ -10,12 +10,11 @@
   <link rel="stylesheet" href="/fonts.css">
   <link rel="stylesheet" href="./modernizacion.css">
   <style>
-    .portrait-field::before,.portrait-circle { display:none }
-    .cover-portrait figcaption { flex-direction:column; align-items:flex-start; gap:.3rem }
-    .cover-portrait figcaption small { text-align:left; max-width:32ch }
+    .cover .cover-grid { display:block; min-height:0 }
+    .cover .cover-copy { max-width:76rem; margin:auto; padding:clamp(2rem,7vw,7rem) clamp(1.25rem,6vw,5rem) }
     .cover-copy .section-mark { text-transform:none; letter-spacing:.03em }
-    .cover-copy h1 { max-width:17ch }
-    .cover-copy .cover-lead { max-width:48ch }
+    .cover .cover-copy h1 { max-width:24ch; font-size:clamp(2.15rem,5vw,4.8rem); text-wrap:balance }
+    .cover-copy .cover-lead { max-width:58ch }
   </style>
 </head>
 <body>
@@ -27,13 +26,9 @@
     <div class="cover-grid">
       <div class="cover-copy">
         <p class="section-mark">Automatización y evolución digital para pymes</p>
-        <h1>Que atender un mensaje no te obligue a <em>dejarlo todo.</em></h1>
-        <p class="cover-lead">Soy Iván. Ayudo a autónomos y pequeñas empresas a quitarse trabajo repetitivo de encima. Me enseñas qué pasa desde que llega ese mensaje hasta que lo das por resuelto. Vemos qué pasos sobran y cuáles puedo dejar funcionando solos. Y si algo falla, me llamas a mí.</p>
+        <h1>En Autonomiza ayudamos a autónomos y pequeñas empresas a ahorrar tiempo y dinero.</h1>
+        <p class="cover-lead">El tiempo que se va en revisar facturas. El que empleamos en avisar de las citas a los clientes. El que empleamos en contestar al típico cliente que te escribe a las diez de la noche. Todas esas tareas hacemos que se hagan solas, para que tú te dediques a lo importante, que es tu negocio.</p>
       </div>
-      <figure class="cover-portrait">
-        <div class="portrait-field"><img src="/assets/ivan-recortado.webp" width="650" height="691" fetchpriority="high" alt="Retrato de Iván Rodríguez Ruiz"></div>
-        <figcaption><span>Iván Rodríguez Ruiz</span><small>20 años en mantenimiento y automatización industrial.</small></figcaption>
-      </figure>
     </div>
     <div class="cover-baseline"><span>Que tu empresa sea autónoma. Y tú, libre.</span><span>Miranda de Ebro</span></div>
   </main>
