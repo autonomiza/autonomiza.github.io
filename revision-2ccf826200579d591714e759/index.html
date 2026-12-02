@@ -15,6 +15,14 @@
     .cover-copy .section-mark { text-transform:none; letter-spacing:.03em }
     .cover .cover-copy h1 { max-width:24ch; font-size:clamp(2.15rem,5vw,4.8rem); text-wrap:balance }
     .cover-copy .cover-lead { max-width:58ch }
+    .ayuda { background:var(--cream); color:var(--ink); padding:clamp(3rem,7vw,7rem) clamp(1.25rem,6vw,5rem) }
+    .ayuda-inner { max-width:66rem; margin:auto }
+    .ayuda h2 { font-size:clamp(2rem,4vw,4rem); margin-bottom:1rem }
+    .ayuda article { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.35fr); gap:1rem 3rem; padding:2rem 0; border-top:1px solid var(--rule) }
+    .ayuda header { margin-bottom:2rem }
+    .ayuda h3 { font-size:clamp(1.4rem,2.4vw,2.1rem); line-height:1.2 }
+    .ayuda a { display:inline-block; margin-top:.75rem; font-weight:600; text-underline-offset:.25em }
+    @media (max-width:640px) { .ayuda article { grid-template-columns:1fr } }
   </style>
 </head>
 <body>
@@ -32,5 +40,28 @@
     </div>
     <div class="cover-baseline"><span>Que tu empresa sea autónoma. Y tú, libre.</span><span>Miranda de Ebro</span></div>
   </main>
+  <section class="ayuda" aria-labelledby="ayuda-titulo">
+    <div class="ayuda-inner">
+      <header>
+        <h2 id="ayuda-titulo">En qué te puedo ayudar</h2>
+        <p>Estos tres ejemplos usan datos ficticios. Si lo que te da trabajo es otra cosa, también podemos mirarla juntos.</p>
+      </header>
+      <article>
+        <h3>Ofrecer una cita que se ha quedado libre</h3>
+        <div><p>Conecto la agenda con tu lista de espera. Cuando alguien cancela, sale un aviso y, antes de confirmar la nueva cita, se comprueba que el hueco sigue libre. Tú ves quién viene.</p>
+          <a href="/automatizacion-citas/">Ver la demo de citas</a></div>
+      </article>
+      <article>
+        <h3>Dejar las facturas listas para revisar</h3>
+        <div><p>Preparo un registro que recoge los datos del PDF que te manda el proveedor. En vez de teclear cada factura, revisas lo que ha entrado y compruebas si alguna está repetida.</p>
+          <a href="/automatizacion-facturas/">Ver la demo de facturas</a></div>
+      </article>
+      <article>
+        <h3>Responder cuando ya has cerrado</h3>
+        <div><p>Preparo un asistente con las respuestas que tú darías. En el taller de la demo, quien escribe fuera de horario puede resolver una duda y pedir cita sin esperar a que abras.</p>
+          <a href="/respuesta-inmediata/">Ver la demo de atención al cliente</a></div>
+      </article>
+    </div>
+  </section>
 </body>
 </html>
