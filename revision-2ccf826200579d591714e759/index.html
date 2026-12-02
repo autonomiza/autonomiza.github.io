@@ -23,6 +23,15 @@
     .ayuda h3 { font-size:clamp(1.4rem,2.4vw,2.1rem); line-height:1.2 }
     .ayuda a { display:inline-block; margin-top:.75rem; font-weight:600; text-underline-offset:.25em }
     @media (max-width:640px) { .ayuda article { grid-template-columns:1fr } }
+    .ficha { margin:1.5rem 0 0; padding:1rem; background:#fff }
+    .ficha figcaption,.demos dt { font-weight:600 }
+    .comparacion { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap:.65rem; margin:.9rem 0 }
+    .comparacion div { background:#f3f0e7; padding:1rem }
+    .comparacion div:last-child { background:#dce7dc }
+    .comparacion h4 { margin:0 0 .8rem; font-size:.85rem }
+    .comparacion p { margin:.4rem 0; font-size:.95rem }
+    .demos dd { margin:.25rem 0 1.3rem; line-height:1.6 }
+    .demos a { display:block }
   </style>
 </head>
 <body>
@@ -44,22 +53,35 @@
     <div class="ayuda-inner">
       <header>
         <h2 id="ayuda-titulo">En qué te puedo ayudar</h2>
-        <p>Estos tres ejemplos usan datos ficticios. Si lo que te da trabajo es otra cosa, también podemos mirarla juntos.</p>
+        <p>Cada negocio es diferente. No todos necesitan automatizar desde el primer día. A veces, el primer paso es más sencillo.</p>
       </header>
       <article>
-        <h3>Ofrecer una cita que se ha quedado libre</h3>
-        <div><p>Conecto la agenda con tu lista de espera. Cuando alguien cancela, sale un aviso y, antes de confirmar la nueva cita, se comprueba que el hueco sigue libre. Tú ves quién viene.</p>
-          <a href="/automatizacion-citas/">Ver la demo de citas</a></div>
+        <h3>Modernizar tu negocio</h3>
+        <div>
+          <p>Vi una peluquería con buenas reseñas en Google. Si querías saber cuándo abría, tenías que llamar. Empezaría por algo tan sencillo como reclamar la ficha y poner el horario a la vista.</p>
+          <figure class="ficha">
+            <figcaption>Cómo podría verse la ficha · Simulación de mejora</figcaption>
+            <div class="comparacion">
+              <div><h4>Antes</h4><strong>Peluquería</strong><p>Horario sin indicar</p><p>Sin fotos propias</p><p>Reseñas sin responder</p></div>
+              <div><h4>Propuesta</h4><strong>Peluquería</strong><p>Hoy · 9:00–14:00</p><p>Foto de la entrada para reconocer el local</p><p>Respuesta a una reseña: «Gracias por volver»</p></div>
+            </div>
+            <small>Horario y respuesta inventados para esta muestra. La ficha observada sigue tal como estaba.</small>
+          </figure>
+        </div>
       </article>
       <article>
-        <h3>Dejar las facturas listas para revisar</h3>
-        <div><p>Preparo un registro que recoge los datos del PDF que te manda el proveedor. En vez de teclear cada factura, revisas lo que ha entrado y compruebas si alguna está repetida.</p>
-          <a href="/automatizacion-facturas/">Ver la demo de facturas</a></div>
+        <h3>Mejorar tu forma de trabajar</h3>
+        <p>Imagina que un cliente llama por un presupuesto. Tú buscas en el correo y tu compañera, en WhatsApp. Te pediría que me enseñaras el recorrido de ese presupuesto. Quizá baste con apuntar en un mismo sitio quién lo lleva, qué se le ha dicho al cliente y cuándo toca volver a llamarle.</p>
       </article>
       <article>
-        <h3>Responder cuando ya has cerrado</h3>
-        <div><p>Preparo un asistente con las respuestas que tú darías. En el taller de la demo, quien escribe fuera de horario puede resolver una duda y pedir cita sin esperar a que abras.</p>
-          <a href="/respuesta-inmediata/">Ver la demo de atención al cliente</a></div>
+        <h3>Automatizar tus tareas</h3>
+        <div><p>Estos vídeos muestran tres recorridos con datos de ejemplo.</p>
+          <dl class="demos">
+            <dt>Citas</dt><dd>Conecto la agenda con la lista de espera para ofrecer un hueco libre y comprobarlo antes de confirmar la cita. <a href="/automatizacion-citas/">Ver la demo de citas</a></dd>
+            <dt>Facturas</dt><dd>Preparo un registro que recoge los datos del PDF del proveedor. Tú revisas lo que ha entrado y las posibles facturas repetidas. <a href="/automatizacion-facturas/">Ver la demo de facturas</a></dd>
+            <dt>Atención al cliente</dt><dd>Preparo un asistente con las respuestas que tú darías. En el taller ficticio puedes ver cómo atiende una consulta fuera de horario y ayuda a pedir cita. <a href="/respuesta-inmediata/">Ver la demo de atención</a></dd>
+          </dl>
+        </div>
       </article>
     </div>
   </section>
