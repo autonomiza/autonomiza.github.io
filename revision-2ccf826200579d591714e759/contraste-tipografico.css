@@ -105,5 +105,5 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
   letter-spacing:normal;
   color:inherit;
 }
-.cover .cover-baseline .cierre { color:#2ec4b6 }
+.cover .cover-baseline span.cierre { display:inline; color:#2ec4b6 }
 .cover .cover-baseline .palabra { font-size:1.28em }
