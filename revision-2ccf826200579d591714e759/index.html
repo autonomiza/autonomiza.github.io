@@ -17,25 +17,14 @@
     .cover-copy .section-mark { text-transform:none; letter-spacing:.03em }
     .cover-copy h1 { font-size:clamp(2.15rem,4.2vw,4.4rem); text-wrap:balance }
     .cover-copy .cover-lead { max-width:54ch }
-    .cita-muestra { margin:0; width:100%; max-width:26rem; justify-self:end }
-    .cita-muestra figcaption { font-size:.84rem; color:#bcd8d2; margin-bottom:1.5rem }
-    .cita-muestra ol { padding:0; margin:0; list-style:none }
-    .cita-muestra li { display:grid; grid-template-columns:2.8rem 1fr; gap:1rem; position:relative; padding-bottom:1.75rem; align-items:start }
-    .cita-muestra li:last-child { padding-bottom:0 }
-    .cita-muestra li:not(:last-child)::after { content:""; position:absolute; left:1.4rem; top:2.8rem; bottom:0; border-left:1px solid #63958f }
-    .cita-muestra svg { width:2.8rem; height:2.8rem; padding:.63rem; border:1px solid #63958f; border-radius:50%; color:#81dfd2; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round }
-    .cita-muestra small { color:#bcd8d2; font-size:.78rem }
-    .cita-muestra p { font-size:clamp(1rem,1.6vw,1.3rem); line-height:1.4 }
-    .cita-muestra li:first-child p { font-family:Georgia,serif; font-style:italic; font-size:clamp(1.25rem,2vw,1.7rem) }
+    .cover-relieve { display:block; width:100%; max-width:27rem; height:auto; justify-self:end }
     @media(prefers-reduced-motion:no-preference) {
-      .cita-muestra li svg { animation:cita-paso .9s ease-out 1 }
-      .cita-muestra li:nth-child(2) svg { animation-delay:.8s }
-      .cita-muestra li:nth-child(3) svg { animation-delay:1.6s }
-      @keyframes cita-paso { 45% { background:#235351; border-color:#81dfd2; transform:scale(1.08) } }
+      .cover-relieve .hoja { animation:asentar-hoja 4.5s cubic-bezier(.2,.7,.25,1) both }
+      @keyframes asentar-hoja { from { transform:translate(5px,-6px) } to { transform:translate(0,0) } }
     }
     @media(max-width:780px) {
       .cover .cover-grid { grid-template-columns:1fr }
-      .cita-muestra { justify-self:start; border-top:1px solid #41615f; padding-top:1.25rem }
+      .cover-relieve { width:min(82%,20rem); justify-self:center }
     }
     .ayuda { background:var(--cream); color:var(--ink); padding:clamp(3rem,7vw,7rem) clamp(1.25rem,6vw,5rem) }
     .ayuda-inner { max-width:66rem; margin:auto }
@@ -90,17 +79,24 @@
         <h1>En Autonomiza te ayudo a modernizar tu empresa y mejorar tu forma de trabajar.</h1>
         <p class="cover-lead">Si sabes que tu negocio necesita dar un paso adelante, pero no sabes por dónde empezar, empiezo por entender cómo trabajas. Después mejoramos lo que no funciona bien y automatizamos solo lo que tenga sentido para ti.</p>
       </div>
-      <figure class="cita-muestra">
-        <figcaption>Un ejemplo con una cita</figcaption>
-        <ol>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-5 4v-4H3z M7 9h10 M7 12h6"/></svg>
-            <div><small>Mensaje del cliente</small><p>«Mañana a las diez no puedo ir.»</p></div></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4 M17 3v4 M3 10h18 M8 15h8"/></svg>
-            <div><small>Agenda</small><p>Queda libre la cita de las 10:00.</p></div></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-8-6 18-4-7-8-3z M11 14l10-11"/></svg>
-            <div><small>Aviso a la lista de espera</small><p>La siguiente persona recibe una propuesta de cita.</p></div></li>
-        </ol>
-      </figure>
+      <svg class="cover-relieve" viewBox="0 0 400 320" width="400" height="320" aria-hidden="true" focusable="false">
+        <defs>
+          <path id="pliegue" d="M56 228v-61c0-57 43-97 100-97h133v36H158c-36 0-64 25-64 63v59z"/>
+        </defs>
+        <g transform="translate(24 9) rotate(-8 185 157)">
+          <g fill="none" stroke="#79918e" stroke-width="1">
+            <use href="#pliegue" x="-14" y="33"/>
+            <use href="#pliegue" x="-7" y="22"/>
+          </g>
+          <use href="#pliegue" fill="#66817e" y="11"/>
+          <use href="#pliegue" fill="#c6d1cb"/>
+          <g transform="rotate(180 183 167)">
+            <use href="#pliegue" x="-9" y="18" fill="none" stroke="#658b87"/>
+            <use href="#pliegue" x="-3" y="8" fill="#207b75"/>
+            <g class="hoja"><use href="#pliegue" fill="#2ec4b6"/></g>
+          </g>
+        </g>
+      </svg>
     </div>
     <div class="cover-baseline"><span>Que tu empresa sea autónoma. Y tú, libre.</span><span>Miranda de Ebro</span></div>
   </main>
