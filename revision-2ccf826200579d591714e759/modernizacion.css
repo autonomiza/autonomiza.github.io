@@ -15,3 +15,31 @@
 @media(max-width:460px){.header-inner nav a{font-size:.61rem}.cover-copy{padding-top:3.5rem}.cover h1{font-size:clamp(2.95rem,10.8vw,3.8rem)}.cover-actions{align-items:start;flex-direction:column;gap:1.4rem}.cover-portrait{height:390px;min-height:390px}.cover-portrait figcaption{left:1.1rem;right:1.1rem;bottom:1.3rem}.cover-portrait figcaption span{font-size:1.7rem}.cover-portrait figcaption small{font-size:.6rem;max-width:125px}.what-statement p{font-size:1.65rem}.case-flow li{grid-template-columns:45px 1fr}.examples-links a{grid-template-columns:1fr 25px;gap:.5rem}.examples-links a>span:first-child{grid-column:1/-1}.examples-links strong{grid-column:1;grid-row:2}.examples-links a>span:last-child{grid-column:2;grid-row:2}}
 @media(max-width:360px){.cover h1{font-size:2.55rem}.cover-copy{padding-top:2.8rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+/* Paleta de la portada pública y turquesa de identidad v3.0. */
+:root {
+  --ink:#edf4ef;
+  --deep:#090b0c;
+  --cream:#0b1012;
+  --paper:#090b0c;
+  --sage:#111719;
+  --rule:rgba(190,215,204,.18);
+  --muted:#a5b5b1;
+  --teal:#2ec4b6;
+  --teal-dark:#159a8e;
+  color-scheme:dark;
+}
+body { background:#090b0c; color:var(--ink) }
+body > header.site-header { background:#111719; border-color:var(--rule) }
+body .cover { background:#090b0c; color:var(--ink) }
+.cover .cover-copy .section-mark { color:#a6f2e7 }
+.cover .cover-copy .cover-lead, .cover .cover-baseline { color:var(--muted) }
+.cover .cover-baseline { border-color:var(--rule) }
+.cover .cover-baseline span:first-child { color:var(--ink) }
+body .historia-enlace, body .skip { background:#2ec4b6; color:#0b2926 }
+.ayuda .demos a, .empezamos nav a, .relato a { color:#a6f2e7 }
+.relato p { color:#c5d6cc }
+:where(a,summary,button):focus-visible { outline-color:#a6f2e7 }
+.cover-relieve [stroke="#79918e"], .cover-relieve [stroke="#658b87"] { stroke:#a5b5b1 }
+.cover-relieve [fill="#66817e"] { fill:#a5b5b1 }
+.cover-relieve [fill="#c6d1cb"] { fill:#edf4ef }
+.cover-relieve [fill="#207b75"] { fill:#159a8e }
