@@ -11,11 +11,32 @@
   <link rel="stylesheet" href="./modernizacion.css">
   <link rel="stylesheet" href="/contacto-chat.css">
   <style>
-    .cover .cover-grid { display:block; min-height:0 }
-    .cover .cover-copy { max-width:76rem; margin:auto; padding:clamp(2rem,7vw,7rem) clamp(1.25rem,6vw,5rem) }
+    .cover .cover-grid { max-width:86rem; padding:clamp(2rem,6vw,6rem) clamp(1.25rem,5vw,4.5rem); display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr); gap:clamp(2rem,6vw,6rem); align-items:center; min-height:0 }
+    .cover .cover-copy { padding:0; min-width:0 }
+    .cover-copy::before { display:none }
     .cover-copy .section-mark { text-transform:none; letter-spacing:.03em }
-    .cover .cover-copy h1 { max-width:24ch; font-size:clamp(2.15rem,5vw,4.8rem); text-wrap:balance }
-    .cover-copy .cover-lead { max-width:58ch }
+    .cover-copy h1 { font-size:clamp(2.15rem,4.2vw,4.4rem); text-wrap:balance }
+    .cover-copy .cover-lead { max-width:54ch }
+    .cita-muestra { margin:0; width:100%; max-width:26rem; justify-self:end }
+    .cita-muestra figcaption { font-size:.84rem; color:#bcd8d2; margin-bottom:1.5rem }
+    .cita-muestra ol { padding:0; margin:0; list-style:none }
+    .cita-muestra li { display:grid; grid-template-columns:2.8rem 1fr; gap:1rem; position:relative; padding-bottom:1.75rem; align-items:start }
+    .cita-muestra li:last-child { padding-bottom:0 }
+    .cita-muestra li:not(:last-child)::after { content:""; position:absolute; left:1.4rem; top:2.8rem; bottom:0; border-left:1px solid #63958f }
+    .cita-muestra svg { width:2.8rem; height:2.8rem; padding:.63rem; border:1px solid #63958f; border-radius:50%; color:#81dfd2; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round }
+    .cita-muestra small { color:#bcd8d2; font-size:.78rem }
+    .cita-muestra p { font-size:clamp(1rem,1.6vw,1.3rem); line-height:1.4 }
+    .cita-muestra li:first-child p { font-family:Georgia,serif; font-style:italic; font-size:clamp(1.25rem,2vw,1.7rem) }
+    @media(prefers-reduced-motion:no-preference) {
+      .cita-muestra li svg { animation:cita-paso .9s ease-out 1 }
+      .cita-muestra li:nth-child(2) svg { animation-delay:.8s }
+      .cita-muestra li:nth-child(3) svg { animation-delay:1.6s }
+      @keyframes cita-paso { 45% { background:#235351; border-color:#81dfd2; transform:scale(1.08) } }
+    }
+    @media(max-width:780px) {
+      .cover .cover-grid { grid-template-columns:1fr }
+      .cita-muestra { justify-self:start; border-top:1px solid #41615f; padding-top:1.25rem }
+    }
     .ayuda { background:var(--cream); color:var(--ink); padding:clamp(3rem,7vw,7rem) clamp(1.25rem,6vw,5rem) }
     .ayuda-inner { max-width:66rem; margin:auto }
     .ayuda h2 { font-size:clamp(2rem,4vw,4rem); margin-bottom:1rem }
@@ -69,6 +90,17 @@
         <h1>En Autonomiza te ayudo a modernizar tu empresa y mejorar tu forma de trabajar.</h1>
         <p class="cover-lead">Si sabes que tu negocio necesita dar un paso adelante, pero no sabes por dónde empezar, empiezo por entender cómo trabajas. Después mejoramos lo que no funciona bien y automatizamos solo lo que tenga sentido para ti.</p>
       </div>
+      <figure class="cita-muestra">
+        <figcaption>Un ejemplo con una cita</figcaption>
+        <ol>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-5 4v-4H3z M7 9h10 M7 12h6"/></svg>
+            <div><small>Mensaje del cliente</small><p>«Mañana a las diez no puedo ir.»</p></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4 M17 3v4 M3 10h18 M8 15h8"/></svg>
+            <div><small>Agenda</small><p>Queda libre la cita de las 10:00.</p></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-8-6 18-4-7-8-3z M11 14l10-11"/></svg>
+            <div><small>Aviso a la lista de espera</small><p>La siguiente persona recibe una propuesta de cita.</p></div></li>
+        </ol>
+      </figure>
     </div>
     <div class="cover-baseline"><span>Que tu empresa sea autónoma. Y tú, libre.</span><span>Miranda de Ebro</span></div>
   </main>
