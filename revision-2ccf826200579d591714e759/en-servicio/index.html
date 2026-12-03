@@ -141,6 +141,32 @@ details summary{list-style:none;cursor:pointer}details summary::-webkit-details-
   #preguntas summary { gap:12px !important }
 }
 </style>
+<style>
+.agenda-demo{max-width:1376px;margin:-110px auto 0;padding:0 40px;position:relative;z-index:2;box-sizing:border-box;scroll-margin-top:85px}
+.agenda-panel{display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:clamp(28px,6vw,92px);border:1px solid #335753;border-radius:20px;padding:clamp(26px,4.7vw,72px);background:#101819;color:#edf4ef}
+.agenda-contexto{margin:0 0 15px;color:#89ddd2;font-size:14px;font-weight:650}
+.agenda-texto h2{margin:0;max-width:19ch;font-size:clamp(31px,3.8vw,56px);line-height:1.08;letter-spacing:-.04em}
+.agenda-entrada,.agenda-relato{font-size:clamp(16px,1.25vw,19px);line-height:1.55;max-width:48ch}
+.agenda-entrada{margin:18px 0;color:#d4dfdb}
+.agenda-relato{margin:0 0 20px;color:#abd4ce}
+.agenda-mandos{display:flex;align-items:flex-start;flex-wrap:wrap;gap:8px 18px}
+.agenda-boton,.agenda-alternativa{font:inherit;cursor:pointer;min-height:44px}
+.agenda-boton{font-size:15px;font-weight:650;background:#39cabb;border:0;border-radius:7px;color:#052320;padding:10px 18px}
+.agenda-boton:hover{background:#80e7d8}
+.agenda-alternativa{color:#d8e6e2;background:transparent;border:0;padding:6px 0;text-align:left;text-decoration:underline;text-underline-offset:4px;font-size:14px}
+.agenda-contacto{display:inline-flex;align-items:center;box-sizing:border-box}
+.agenda-hoja{background:#e8efeb;color:#172d2c;border-radius:7px;padding:clamp(18px,2.4vw,36px);box-shadow:0 12px 35px #06101170}
+.agenda-cab{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;border-bottom:1px solid #aebfb7;padding-bottom:14px;font-size:17px;font-weight:700}
+.agenda-cab span:last-child{font-size:12px;font-weight:500;color:#3e5652}
+.agenda-horas{list-style:none;padding:0;margin:0}
+.agenda-horas li{display:grid;grid-template-columns:4.2em minmax(0,1fr);align-items:baseline;gap:8px;padding:16px 8px;border-bottom:1px solid #c5d2cd;font-size:16px}
+.agenda-horas li:last-child{border-bottom:0}
+.agenda-horas time{font-variant-numeric:tabular-nums;color:#385550;font-size:14px}
+.agenda-horas small{display:block;color:#465e58;font-size:13px;margin-top:3px}
+.agenda-horas .agenda-activa{background:#c9e6db;box-shadow:inset 3px 0 #187767;font-weight:700}
+.agenda-horas .agenda-activa small{font-weight:500}
+@media(max-width:760px){.agenda-demo{padding:0 16px;margin-top:-12px}.agenda-panel{display:flex;flex-direction:column;align-items:stretch;padding:22px 16px;gap:20px}.agenda-hoja{padding:16px 12px}.agenda-horas li{grid-template-columns:3.3em 1fr}.agenda-cab{font-size:15px}}
+</style>
 </helmet>
 <div class="ax" style="background:#090B0C;overflow:hidden">
 
@@ -169,51 +195,28 @@ details summary{list-style:none;cursor:pointer}details summary::-webkit-details-
 <p class="in2" style="margin:32px 0 0;max-width:640px;font-size:clamp(17px,1.4vw,21px);line-height:1.6;color:#C9D6D2">Si sabes que tu negocio necesita dar un paso adelante, pero no sabes por dónde empezar, empiezo por entender cómo trabajas. Después mejoramos lo que no funciona bien y automatizamos solo lo que tenga sentido para ti.</p>
 <div class="in3" style="display:flex;flex-wrap:wrap;gap:16px;margin-top:44px"><a class="btn btn-p" href="https://wa.me/34745041754">Escríbeme por WhatsApp <span class="arr">→</span></a><a class="btn btn-s" href="https://autonomiza.es/revision-2ccf826200579d591714e759/propuesta-editorial/mi-historia/">Conoce mi historia completa</a></div>
 </div>
-</section><section class="in3" aria-labelledby="servicio" style="position:relative;z-index:2;max-width:1376px;margin:-120px auto 0;padding:0 40px;box-sizing:border-box">
-<div class="{{flashCls}}" style="position:relative;border:1px solid rgba(46,196,182,.26);border-radius:22px;background:linear-gradient(180deg,rgba(17,23,25,.9),rgba(9,11,12,.94));backdrop-filter:blur(20px);box-shadow:0 60px 120px -50px rgba(0,0,0,.95),inset 0 1px 0 rgba(237,244,239,.06);overflow:hidden">
-<div aria-hidden="true" style="position:absolute;left:8%;right:8%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(79,224,210,.9),transparent)"></div>
-
-<div style="display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center;padding:26px 34px;border-bottom:1px solid rgba(46,196,182,.12)">
-<div style="display:flex;align-items:center;gap:18px"><span class="live" aria-hidden="true"></span><div><h2 id="servicio" style="margin:0 0 3px;font-size:19px;font-weight:700;letter-spacing:-.01em">Autonomiza, en servicio</h2><p style="margin:0;font-size:13px;color:#7F918D">Vista de prueba · Datos simulados</p></div></div>
-<p style="margin:0;font-size:15px;color:#A5B5B1">Antes de automatizar tu empresa, pongo a prueba la mía.</p>
-</div>
-
-<div style="display:flex;flex-wrap:wrap">
-<div style="flex:1 1 440px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-right:1px solid rgba(46,196,182,.12)">
-<div class="kpi" style="border-bottom:1px solid rgba(46,196,182,.12)">
-<p class="lab">En marcha ahora</p>
-<div style="display:flex;align-items:center;gap:16px">
-<svg width="58" height="58" viewBox="0 0 74 74" aria-hidden="true"><circle cx="37" cy="37" r="30" fill="none" stroke="rgba(46,196,182,.12)" stroke-width="7"></circle><circle class="ring" cx="37" cy="37" r="30" fill="none" stroke="#2EC4B6" stroke-width="7" stroke-linecap="round" stroke-dasharray="188.5 188.5" transform="rotate(-90 37 37)"></circle></svg>
-<div><p style="margin:0;line-height:1"><span class="num big">32</span></p><p class="sub">automatizaciones</p></div>
-</div>
-</div>
-<div class="kpi" style="border-right:0;border-bottom:1px solid rgba(46,196,182,.12)">
-<p class="lab">Última comprobación</p>
-<p style="margin:0;line-height:1;display:flex;align-items:baseline;gap:8px"><span class="sub" style="margin:0;font-size:15px">hace</span><span class="num big val" style="min-width:1.3em">{{secs}}</span><span class="sub" style="margin:0;font-size:15px">s</span></p>
-<div style="height:2px;margin-top:16px;background:rgba(46,196,182,.1);border-radius:2px;overflow:hidden"><div class="scan"></div></div>
-</div>
-<div class="kpi">
-<p class="lab">Última copia de seguridad</p>
-<p style="margin:0;line-height:1"><span class="num big">03:00</span></p>
-<p class="sub">hoy · <span style="color:#4FE0D2;font-weight:600">verificada</span></p>
-</div>
-<div class="kpi" style="border-right:0">
-<p class="lab">Aviso de fallos</p>
-<p style="margin:0;line-height:1"><span class="num big">32</span><span class="num" style="font-size:20px;font-weight:700;color:#7F918D"> / 32</span></p>
-<p class="sub">automatizaciones vigiladas</p>
-</div>
-</div>
-
-<div style="flex:1.2 1 460px;padding:26px 34px 22px;box-sizing:border-box">
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><p class="lab" style="margin:0">Registro de ejemplo</p><span style="display:inline-flex;align-items:center;gap:8px;font-size:12px;color:#7F918D"><span class="live" aria-hidden="true" style="width:6px;height:6px;flex:0 0 6px"></span>simulado</span></div>
-<ol aria-live="off" style="list-style:none;margin:0;padding:0">
-<sc-for list="{{feed}}" as="f" hint-placeholder-count="5"><li class="frow" style="display:flex;align-items:center;gap:18px;padding:12px 0;border-top:1px solid rgba(237,244,239,.05);opacity:{{f.o}}"><span class="num" style="flex:0 0 74px;font-size:13px;color:#7F918D">{{f.t}}</span><span style="flex:1;font-size:15px;color:#DCE7E4">{{f.ev}}</span><span style="display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#4FE0D2"><span style="width:6px;height:6px;border-radius:50%;background:#2EC4B6"></span>correcto</span></li></sc-for>
-</ol>
-</div>
-</div>
-
-<p style="margin:0;padding:11px 34px;border-top:1px solid rgba(46,196,182,.1);font-size:11px;font-weight:600;letter-spacing:.12em;color:#5E726E">PROTOTIPO · CIFRAS PROVISIONALES HASTA CONECTAR EL SERVIDOR</p>
-</div>
+</section><section id="prueba-agenda" class="agenda-demo" aria-labelledby="servicio">
+  <div class="agenda-panel">
+    <div class="agenda-texto">
+      <p class="agenda-contexto">Autonomiza, en servicio · Ejemplo interactivo</p>
+      <h2 id="servicio">¿Y si se cae la cita de las nueve y media?</h2>
+      <p class="agenda-entrada">Tu agenda está llena y hay dos personas en espera. Una necesita 45 minutos. La otra, media hora.</p>
+      <p class="agenda-relato" role="status" aria-live="polite" aria-atomic="true">{{relato}}</p>
+      <div class="agenda-mandos">
+        <button type="button" class="agenda-boton" onClick="{{avanzar}}">{{accion}}</button>
+        <sc-if value="{{ofertaPendiente}}"><button type="button" class="agenda-alternativa" onClick="{{ocupar}}">Probar qué pasa si recepción ocupa el hueco</button></sc-if>
+        <sc-if value="{{terminado}}"><a class="agenda-alternativa agenda-contacto" data-autonomiza-chat="true" aria-haspopup="dialog" aria-controls="ac-dialog" href="https://autonomiza.es/#contacto">Hablar con Iván sobre mi negocio</a></sc-if>
+      </div>
+    </div>
+    <div class="agenda-hoja" aria-label="Agenda ficticia de la mañana">
+      <div class="agenda-cab"><span>Agenda de la mañana</span><span>Simulación</span></div>
+      <ol class="agenda-horas">
+        <li><time>09:00</time><div>Primera visita<small>30 minutos</small></div></li>
+        <li class="agenda-activa"><time>09:30</time><div>{{reserva}}<small>{{detalle}}</small></div></li>
+        <li><time>10:00</time><div>Consulta de seguimiento<small>30 minutos</small></div></li>
+      </ol>
+    </div>
+  </div>
 </section>
 
 <!-- EN QUÉ TE PUEDO AYUDAR -->
@@ -301,28 +304,22 @@ details summary{list-style:none;cursor:pointer}details summary::-webkit-details-
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"rz":{"editor":"range","default":10,"min":-30,"max":30,"step":1,"unit":"°","section":"Símbolo .a"},"rx":{"editor":"range","default":10,"min":-40,"max":40,"step":1,"unit":"°","section":"Símbolo .a"},"ry":{"editor":"range","default":-22,"min":-45,"max":45,"step":1,"unit":"°","section":"Símbolo .a"},"$preview":{"width":1440,"height":5300}}'>
 class Component extends DCLogic {
-  componentDidMount() {
-    const evs = ['Comprobación del servidor', 'Recordatorio de cita enviado · demo de citas', 'Factura registrada · demo de facturas', 'Respuesta a un contacto · demo de atención', 'Revisión de automatizaciones', 'Copia de seguridad verificada'];
-    const hora = (d) => d.toLocaleTimeString('es-ES', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit', second: '2-digit' });
-    const now = Date.now();
-    const feed = [0, 1, 2, 3, 4].map((i) => ({ t: hora(new Date(now - i * 53000 - 7000)), ev: evs[(i * 2) % evs.length] }));
-    this.setState({ s: 12, feed });
-    this.timer = setInterval(() => {
-      const st = this.state || {};
-      const s = st.s >= 59 ? 0 : (st.s || 0) + 1;
-      const next = { s };
-      if (s % 7 === 0) next.feed = [{ t: hora(new Date()), ev: evs[Math.floor(Math.random() * evs.length)] }].concat((st.feed || []).slice(0, 4));
-      this.setState(next);
-    }, 1000);
-  }
-  componentWillUnmount() { clearInterval(this.timer); }
   renderVals() {
-    const st = this.state || {};
-    const s = st.s != null ? st.s : 12;
-    const feed = (st.feed || []).map((f, i) => ({ t: f.t, ev: f.ev, o: String(1 - i * 0.14) }));
+    const escenas = {
+      inicio: ['Cita prevista', '30 minutos', 'Cancela la cita de las 09:30 para ver qué tarea se puede ahorrar recepción.', 'Simular la cancelación', 'libre'],
+      libre: ['Hueco libre', 'De 09:30 a 10:00', 'La visita de 45 minutos se solaparía con la de las diez. El hueco encaja con la persona que necesita media hora.', 'Ofrecer los 30 minutos', 'ofrecido'],
+      ofrecido: ['Pendiente de respuesta', 'Oferta de 30 minutos', 'La oferta está hecha. Cuando llegue la respuesta habrá que comprobar que la agenda sigue igual.', 'Simular que acepta', 'confirmado'],
+      confirmado: ['Cita confirmada', '30 minutos · Lista de espera', 'Ha aceptado. El hueco seguía libre y la cita ha quedado confirmada. La consulta de las diez sigue en su sitio.', 'Volver a probar', 'inicio'],
+      ocupado: ['Reservada por recepción', '30 minutos', 'Mientras llega la respuesta, recepción da esa media hora a otra persona. ¿Qué pasará cuando acepten la oferta anterior?', 'Simular que acepta', 'conflicto'],
+      conflicto: ['Reservada por recepción', 'Se conserva la reserva', 'Al llegar la aceptación, la comprobación detecta que el hueco está ocupado. Se conserva la reserva de recepción y la persona sigue en espera.', 'Volver a probar', 'inicio']
+    };
+    const paso = this.state?.paso || 'inicio';
+    const [reserva, detalle, relato, accion, siguiente] = escenas[paso];
     return {
       rz: this.props.rz ?? 10, rx: this.props.rx ?? 10, ry: this.props.ry ?? -22,
-      secs: String(s), flashCls: s < 2 ? 'flash' : '', feed
+      reserva, detalle, relato, accion, ofertaPendiente: paso === 'ofrecido', terminado: paso === 'confirmado' || paso === 'conflicto',
+      avanzar: () => this.setState({paso: siguiente}),
+      ocupar: () => this.setState({paso: 'ocupado'})
     };
   }
 }
