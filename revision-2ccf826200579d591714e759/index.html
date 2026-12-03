@@ -49,6 +49,12 @@
     .empezamos p { max-width:62ch; margin-top:1rem }
     .empezamos nav { display:flex; flex-wrap:wrap; gap:.3rem 1.5rem; margin-top:1rem }
     .empezamos a { padding:.65rem 0; font-weight:600; text-underline-offset:.25em }
+    .preguntas { background:var(--cream); padding:clamp(3rem,6vw,6rem) max(6vw,1.25rem) }
+    .preguntas-inner { max-width:64rem; margin:auto }
+    .preguntas h2 { font-size:clamp(2rem,4vw,3.8rem); margin-bottom:1.5rem }
+    .preguntas details { max-width:48rem; border-top:1px solid var(--rule) }
+    .preguntas summary { cursor:pointer; padding:1rem 0; font-weight:600 }
+    .preguntas details p { max-width:62ch; padding-bottom:1.25rem }
   </style>
 </head>
 <body>
@@ -120,6 +126,31 @@
         <a href="mailto:hola@autonomiza.es">hola@autonomiza.es</a>
         <a href="/#contacto" data-autonomiza-chat>Cuéntamelo en el formulario</a>
       </nav>
+    </div>
+  </section>
+  <section id="preguntas-frecuentes" class="preguntas" aria-labelledby="preguntas-titulo">
+    <div class="preguntas-inner">
+      <h2 id="preguntas-titulo">Preguntas frecuentes</h2>
+      <details>
+        <summary>¿Qué hago si falla una automatización?</summary>
+        <p>Antes de ponerla en marcha, vemos qué parte del trabajo puedes retomar a mano. Si hablamos de avisos de cita, por ejemplo, probamos cómo comprobar cuáles quedan pendientes antes de llamar a nadie. Si algún paso depende de que un programa vuelva a funcionar, te lo explico de antemano.</p>
+      </details>
+      <details>
+        <summary>¿Qué acceso necesitas a mis datos?</summary>
+        <p>Si la tarea es recoger una carta, basta con la llave del buzón. Con tus programas sigo esa misma idea. Te enseño qué datos necesita la tarea y qué permite el permiso que pide cada programa. Si da más acceso del necesario, lo hablamos antes de conectarlo.</p>
+      </details>
+      <details>
+        <summary>¿Tengo que cambiar los programas que uso?</summary>
+        <p>Primero miro contigo qué usas y qué conexiones admite. Si tu agenda ya sirve para lo que necesitas, empezamos con ella. Si tiene una limitación, te explico cuál es y qué opciones tienes.</p>
+      </details>
+      <details>
+        <summary>¿Qué pasa con mis cuentas y mis datos si dejamos de trabajar juntos?</summary>
+        <p>Tus cuentas y tus datos siguen bajo tu control. Al elegir una herramienta, vemos dónde se guarda la información, cómo puedes recuperarla y qué permisos tendrías que retirarme si algún día dejamos de trabajar juntos.</p>
+      </details>
+      <details>
+        <summary>¿Qué parte del trabajo sigue haciendo mi equipo?</summary>
+        <p>Piensa en una recepcionista. Un recordatorio puede salir solo. Si un cliente contesta que necesita cambiar la cita y su caso requiere una decisión, la toma una persona de tu equipo. Tú y yo acordamos dónde está ese límite.</p>
+      </details>
     </div>
   </section>
   <script src="/contacto-chat.js" defer></script>
