@@ -1,0 +1,27 @@
+'use strict';
+const form=document.querySelector('#contact-form');
+if(form){
+ const opened=Date.now(); let sending=false;
+ form.addEventListener('submit',async e=>{
+  e.preventDefault(); if(sending||!form.reportValidity())return;
+  const data=new FormData(form), status=form.querySelector('[role=status]'),button=form.querySelector('button');
+  const elapsed=Date.now()-opened;if(elapsed<2500){status.textContent='Espera un momento antes de enviar.';return;}
+  const body={nombre:data.get('nombre').trim(),correo:data.get('correo').trim(),negocio:data.get('negocio'),canal:'correo',tarea:data.get('tarea').trim()+(data.get('origen')?'\nCómo nos has conocido: '+data.get('origen'):''),acepta:true,pagina:location.origin+location.pathname,empresa_web:data.get('empresa_web')||'',t:elapsed};
+  if(body.nombre.length<2||data.get('tarea').trim().length<3){status.textContent='Revisa el nombre y la consulta.';return;}
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);
+  sending=true;button.disabled=true;status.textContent='Enviando…';
+  try{const response=await fetch('https://n8n.autonomiza.es/webhook/contacto-web-5r5ypdyed6rx',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:controller.signal});
+   if(!response.ok)throw Error('delivery');const result=await response.json();if(result.ok!==true||typeof result.mensaje!=='string'||!result.mensaje.trim())throw Error('confirmation');
+   status.textContent='Consulta recibida. Iván te responderá por correo en menos de 24 horas laborables.';form.reset();
+  }catch{status.textContent='No hemos podido confirmar el envío. Conservamos el texto aquí. Puedes escribir a hola@autonomiza.es o usar WhatsApp.';}
+  finally{clearTimeout(timeout);button.disabled=false;sending=false;}
+ });
+}
+for(const v of document.querySelectorAll('.clip')){
+ const motion=matchMedia('(prefers-reduced-motion: reduce)'),hover=matchMedia('(hover: hover) and (pointer: fine)');let seen=false;
+ function reset(){v.pause();v.removeAttribute('src');v.load();}
+ function play(){if(motion.matches)return;if(!v.hasAttribute('src'))v.src=v.dataset.src;v.muted=true;v.currentTime=0;v.play().catch(reset);}
+ v.addEventListener('ended',reset);v.addEventListener('mouseenter',()=>{if(seen&&hover.matches&&v.paused)play()});
+ const obs=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){seen=true;play();obs.disconnect();}},{threshold:.35});obs.observe(v);
+ motion.addEventListener('change',()=>{if(motion.matches)reset()});
+}
