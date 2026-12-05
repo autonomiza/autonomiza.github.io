@@ -71,3 +71,6 @@
 .linkedin-profile{display:inline-flex;align-items:center;gap:8px;max-width:100%;min-height:44px;padding:8px 16px;margin-top:8px;border:1px solid #8aafa1;border-radius:26px;background:#fff;color:var(--ink);font-weight:600;line-height:1.35;text-decoration:none}
 .linkedin-profile img{display:block;width:auto;height:23px;flex:none}
 .linkedin-profile:hover,.linkedin-profile:focus-visible{border-color:var(--teal);color:var(--teal);text-decoration:underline}
+
+.founder-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:22px}
+.founder-actions a{margin:0}
