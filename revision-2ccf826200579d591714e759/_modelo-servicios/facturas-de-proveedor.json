@@ -1,5 +1,6 @@
 {
   "slug": "facturas-de-proveedor",
+  "description": "Las facturas de proveedor pasan del correo al registro. Comprobamos importes, NIF y posibles duplicados y preparamos el resumen mensual para tu gestoría.",
   "name": "Facturas de proveedor",
   "intro": [
     "Recibimos las facturas que llegan a tu correo y pasamos los datos del PDF al registro. Tú ves de un vistazo cuáles están listas para la gestoría y cuáles requieren revisión."

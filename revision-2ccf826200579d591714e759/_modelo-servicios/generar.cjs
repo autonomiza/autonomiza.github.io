@@ -9,6 +9,7 @@ const wa=layout.match(/<a class="whatsapp"[\s\S]+?<\/a>/)[0];
 const section=(heading,body,cls='')=>'<section class="service-section '+cls+'"><h2>'+e(heading)+'</h2><div>'+body+'</div></section>';
 const close=fs.readFileSync(path.join(dir,'como-trabajo/index.html'),'utf8').match(/<h2>Cómo empezamos<\/h2>(<p>[\s\S]*?<\/p>)/)[1];
 const d=data, f=d.price;
+if (typeof d.description !== 'string' || !d.description.trim()) throw Error('Falta la descripción del servicio');
 if (d.parent && d.parent !== 'mejorar') throw Error('Categoría de servicio no válida');
 const route = ['servicios',d.parent,d.slug].filter(Boolean).join('/')+'/';
 const parentCrumb = d.parent ? '<a href="'+url('servicios/'+d.parent+'/')+'">Mejora de procesos</a><span aria-hidden="true">›</span>' : '';
@@ -66,7 +67,7 @@ const mounted=d.mountedExamples && section('Ejemplos ya montados','<ul class="ca
 const main='<main id="contenido" class="wrap service-page">'+[hero,price,variant,existing,delivery,phases,processExamples,mounted,fit,example,renderDemo(d.demo),faq,related,last].filter(Boolean).join('')+'</main>';
 const currentLink='<a href="'+url(route)+'">';
 const pageLayout=layout.replace(/<div class="service-links">[\s\S]*?<\/div>/,menu=>menu.replace(currentLink,currentLink.slice(0,-1)+' aria-current="page">'));
-const html=pageLayout.replace(/<main id="contenido">[\s\S]*?<\/main>/,()=>main).replace(/<title>.*?<\/title>/,'<title>'+e(d.name)+' para autónomos y pymes · Autonomiza</title>').replace('</head>','<link rel="stylesheet" href="'+url('recursos-v2/ficha-servicio.css')+'"></head>').replace(/aria-current="page">Servicios/,'class="current">Servicios');
+const html=pageLayout.replace(/<meta name="description" content="[^"]*">/,()=>'<meta name="description" content="'+e(d.description)+'">').replace(/<main id="contenido">[\s\S]*?<\/main>/,()=>main).replace(/<title>.*?<\/title>/,'<title>'+e(d.name)+' para autónomos y pymes · Autonomiza</title>').replace('</head>','<link rel="stylesheet" href="'+url('recursos-v2/ficha-servicio.css')+'"></head>').replace(/aria-current="page">Servicios/,'class="current">Servicios');
 const dest=path.join(dir,route);fs.mkdirSync(dest,{recursive:true});const output=d.demo?.cardText ? html.replace('recursos-v2/ficha-servicio.css"','recursos-v2/ficha-servicio.css?v=muestras-1"') : d.demo?.featuredDuration ? html.replace('recursos-v2/ficha-servicio.css"', 'recursos-v2/ficha-servicio.css?v=miniatura-2"') : html;
 fs.writeFileSync(path.join(dest,'index.html'),output);
 

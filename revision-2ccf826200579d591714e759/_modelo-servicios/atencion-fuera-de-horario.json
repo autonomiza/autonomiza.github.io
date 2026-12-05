@@ -1,5 +1,6 @@
 {
   "slug": "atencion-fuera-de-horario",
+  "description": "Cuando cierras, un asistente responde en tu web o WhatsApp con información que tú validas, reserva citas en tu calendario y te pasa las dudas que quedan.",
   "name": "Atención fuera de horario",
   "intro": [
     "Cuando has cerrado, tus clientes pueden consultar una duda o pedir cita desde la web o WhatsApp. El asistente responde con la información que ha validado tu negocio."

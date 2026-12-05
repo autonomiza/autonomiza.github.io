@@ -1,5 +1,6 @@
 {
   "slug": "citas",
+  "description": "Usamos tu agenda para enviar recordatorios por WhatsApp. Tus clientes pueden confirmar o anular la cita y, con la lista de espera, puedes cubrir el hueco.",
   "name": "Citas",
   "intro": [
     "Tus clientes reciben el recordatorio por WhatsApp y pueden confirmar o anular la cita. Seguimos trabajando con tu calendario de siempre."

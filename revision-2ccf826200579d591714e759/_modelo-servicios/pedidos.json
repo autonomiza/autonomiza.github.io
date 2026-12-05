@@ -1,6 +1,7 @@
 {
   "name": "Pedidos",
   "slug": "pedidos",
+  "description": "Un pedido por WhatsApp, un audio o una foto del cuaderno se convierte en un albarán y un archivo para tu programa. El almacén revisa los artículos dudosos.",
   "parent": "mejorar",
   "intro": [
     "Los pedidos llegan por WhatsApp, por teléfono o en el mostrador, como siempre. El sistema los lee, los apunta, prepara el albarán y deja el archivo listo para tu programa de gestión. Lo que no tiene claro no lo adivina: lo marca para que lo revise una persona."

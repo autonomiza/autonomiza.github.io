@@ -1,6 +1,7 @@
 {
   "name": "Presupuestos",
   "slug": "presupuestos",
+  "description": "Tu cliente pide precio por WhatsApp y el presupuesto se prepara con la tarifa del almacén. Puedes corregirlo y, cuando lo apruebas, recibe el PDF definitivo.",
   "parent": "mejorar",
   "intro": [
     "Presupuestos ajustados a lo que pide cada cliente. El cliente pide precio por WhatsApp, el sistema lo prepara con tu tarifa y lo deja para que una persona lo revise. Cuando lo apruebas, el cliente recibe el PDF por WhatsApp."
