@@ -23,3 +23,10 @@
 .catalog-cases{padding-inline-start:1.2em;margin:1em 0}
 .catalog-cases li+li{margin-top:.4em}
 @media(min-width:701px){.levels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.start-cases ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,60px);padding:0;margin:24px 0 0;list-style:none}
+.start-cases li{display:flex;border-top:1px solid var(--line)}
+.start-cases a{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:48px;padding:14px 2px;color:var(--ink);text-decoration:none}
+.start-cases a:hover,.start-cases a:focus-visible{color:var(--teal);text-decoration:underline}
+.start-cases a span{color:var(--teal)}
+@media(max-width:700px){.start-cases ul{grid-template-columns:1fr}}
