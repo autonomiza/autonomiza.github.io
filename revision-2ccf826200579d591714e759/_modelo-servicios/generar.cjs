@@ -1,0 +1,25 @@
+// Desde esta carpeta: node generar.cjs diseno-web.json
+const fs=require('node:fs'),path=require('node:path');
+const dir=path.dirname(__dirname), data=JSON.parse(fs.readFileSync(path.resolve(__dirname,process.argv[2]),'utf8'));
+if(!/^[a-z0-9-]+$/.test(data.slug))throw Error('Ruta de servicio no válida');
+const layout=fs.readFileSync(path.join(dir,'servicios/index.html'),'utf8'), base='/'+path.basename(dir)+'/', url=route=>base+route;
+const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const e=escape,list=items=>'<ul class="take">'+items.map(x=>'<li>'+e(x)+'</li>').join('')+'</ul>',button=(str,c='btn')=>'<a class="'+c+'" href="'+url('contacto/#contact-form')+'">'+e(str)+'</a>';
+const wa=layout.match(/<a class="whatsapp"[\s\S]+?<\/a>/)[0];
+const section=(heading,body,cls='')=>'<section class="service-section '+cls+'"><h2>'+e(heading)+'</h2><div>'+body+'</div></section>';
+const close=fs.readFileSync(path.join(dir,'como-trabajo/index.html'),'utf8').match(/<h2>Cómo empezamos<\/h2>(<p>[\s\S]*?<\/p>)/)[1];
+const d=data, f=d.price;
+const crumb='<nav class="crumbs" aria-label="Ruta de navegación"><a href="'+base+'">Inicio</a><span aria-hidden="true">›</span><a href="'+url('servicios/')+'">Servicios</a><span aria-hidden="true">›</span><span aria-current="page">'+e(d.name)+'</span></nav>';
+const hero='<div class="service-intro">'+crumb+'<h1>'+e(d.name)+'</h1><p class="lead">'+d.intro.map(e).join(' <br>')+'</p><div class="service-actions">'+button('Cuéntanos tu proyecto')+wa+'</div></div>';
+const price='<section class="quote"><div class="price-side"><h2>'+e(f.lead)+'</h2><p class="amount"><small>Desde</small><strong>'+e(f.amount)+'</strong> <span>'+e(f.tax)+'</span></p></div><div><h3>Qué incluye</h3>'+list(f.features)+'</div><dl>'+f.terms.map(([label,txt])=>'<div><dt>'+e(label)+'</dt><dd>'+e(txt)+'</dd></div>').join('')+'</dl><p class="outside">'+e(f.outside)+'</p></section>';
+const existing=section(d.existing.title,'<p>'+e(d.existing.text)+'</p><p>'+e(d.existing.offer)+'</p>'+button(d.existing.cta,'arrow'));
+const delivery=section(d.deliveryTitle || 'Qué te llevas al publicar',list(d.delivery));
+const phases=section(d.phasesTitle || 'Cómo trabajamos','<ol class="service-phases">'+d.phases.map(([h,t,result])=>'<li><h3>'+e(h)+'</h3><p>'+e(t)+'</p><p class="receive"><strong>Qué recibes</strong> '+e(result)+'</p></li>').join('')+'</ol>');
+const fit=section(d.audienceTitle || '¿Encaja con tu negocio?','<div class="fit">'+d.audience.map(([h,t])=>'<div><h3>'+e(h)+'</h3><p>'+e(t)+'</p></div>').join('')+'</div>');
+const ex=d.example;const example=section(d.exampleTitle || 'Un ejemplo real','<div class="real"><h3>'+e(ex.name)+'</h3><p>'+e(ex.text)+'</p><a class="arrow" href="'+e(ex.url)+'">'+e(ex.link)+' ↗</a></div>');
+const faq=section('Preguntas frecuentes',d.faq.map(([q,a])=>'<details><summary>'+e(q)+'</summary><p>'+e(a)+'</p></details>').join(''));
+const related=section('Otros servicios relacionados',d.related.map(([h,t,r])=>'<article class="related"><h3><a href="'+url(r)+'">'+e(h)+' →</a></h3><p>'+e(t)+'</p></article>').join(''));
+const last=section('Cómo empezamos',close+'<div class="service-actions">'+button('Ir al formulario')+wa+'</div>','service-close');
+const main='<main id="contenido" class="wrap service-page">'+hero+price+existing+delivery+phases+fit+example+faq+related+last+'</main>';
+const html=layout.replace(/<main id="contenido">[\s\S]*?<\/main>/,()=>main).replace(/<title>.*?<\/title>/,'<title>'+e(d.name)+' para autónomos y pymes · Autonomiza</title>').replace('</head>','<link rel="stylesheet" href="'+url('recursos-v2/ficha-servicio.css')+'"></head>').replace(/aria-current="page">Servicios/,'class="current">Servicios');
+const dest=path.join(dir,'servicios',d.slug);fs.mkdirSync(dest,{recursive:true});fs.writeFileSync(path.join(dest,'index.html'),html);

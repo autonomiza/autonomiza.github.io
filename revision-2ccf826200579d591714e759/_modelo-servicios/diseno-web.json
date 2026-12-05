@@ -1,0 +1,121 @@
+{
+  "slug": "diseno-web",
+  "name": "Diseño web",
+  "intro": [
+    "Diseñamos la web de tu negocio para que quien llegue entienda qué haces y cómo puede contactar contigo.",
+    "La construimos con tu marca, tus servicios y tus fotos, pensando también en quien te visita desde el móvil."
+  ],
+  "price": {
+    "lead": "Web de empresa",
+    "amount": "755 €",
+    "tax": "+ IVA",
+    "features": [
+      "Hasta cinco secciones: inicio, servicios, quiénes somos, trabajos o galería y contacto.",
+      "Diseño a medida con la identidad de tu negocio y adaptado a móvil.",
+      "Botón de WhatsApp, formulario de contacto y conexión con tu ficha de Google."
+    ],
+    "terms": [
+      [
+        "Plazo",
+        "De tres a cuatro semanas a partir de la entrega de tus textos y fotos."
+      ],
+      [
+        "Forma de pago",
+        "50 % al firmar y el otro 50 % al publicar. Recibes el precio final por escrito antes de empezar."
+      ],
+      [
+        "Mantenimiento",
+        "Desde 29 €/mes, con alojamiento, copias de seguridad y pequeños cambios. Sin permanencia y con 30 días de preaviso para darte de baja."
+      ]
+    ],
+    "outside": "El precio de partida no incluye tienda online, blog, redacción de todos los textos, sesiones de fotos ni versiones en otros idiomas."
+  },
+  "existing": {
+    "title": "Si ya tienes web",
+    "text": "Podemos rehacerla en el mismo dominio. Antes de cambiar nada, revisamos contigo qué páginas reciben visitas y qué enlaces utilizas para atraer clientes. Conservamos las direcciones que siguen teniendo sentido y preparamos redirecciones cuando una página cambia de sitio.",
+    "offer": "El análisis de tu web actual es gratuito. Envíanos la dirección y cuéntanos qué te gustaría mejorar.",
+    "cta": "Solicitar el análisis gratuito"
+  },
+  "delivery": [
+    "La web publicada en tu dominio y lista para recibir consultas.",
+    "El dominio registrado a tu nombre y los accesos bajo tu control. Te entregamos tus credenciales y los archivos de la web.",
+    "Una base de textos legales para que la revises con tu gestor o abogado.",
+    "Si eliges el mantenimiento, alojamiento, copias y pequeños cambios sin permanencia."
+  ],
+  "phases": [
+    [
+      "Diseño",
+      "Vemos qué debe encontrar un visitante y cómo quieres presentar tu negocio.",
+      "Una propuesta de diseño que apruebas por escrito antes de construirla."
+    ],
+    [
+      "Construcción",
+      "Montamos las secciones con tus textos, fotos y datos de contacto.",
+      "Un enlace privado para recorrer la web y ver cómo avanza en ordenador y móvil."
+    ],
+    [
+      "Ajustes y publicación",
+      "Revisamos la web contigo en dos rondas de ajustes y la publicamos cuando nos des el visto bueno.",
+      "La versión revisada en tu dominio, con los botones y el formulario comprobados."
+    ],
+    [
+      "Vigilancia",
+      "Desde el día siguiente a la publicación vigilamos que la web siga accesible y que funcionen las vías de contacto.",
+      "Un canal directo con nosotros para comunicar incidencias y, con el mantenimiento, pedir pequeños cambios."
+    ]
+  ],
+  "audience": [
+    [
+      "Para quién es",
+      "Para autónomos y pymes que necesitan una web seria donde explicar sus servicios, enseñar sus trabajos y recibir consultas."
+    ],
+    [
+      "Para quién no es",
+      "Una tienda online completa o una aplicación a medida necesita otro tipo de proyecto. Esta propuesta cubre una web de presentación de empresa."
+    ]
+  ],
+  "example": {
+    "name": "autonomiza.es",
+    "url": "https://autonomiza.es/",
+    "text": "La web de Autonomiza la hemos diseñado y construido nosotros. Puedes recorrer sus servicios y probar cómo se pasa de una explicación a una demo o a una conversación por WhatsApp.",
+    "link": "Visitar autonomiza.es"
+  },
+  "faq": [
+    [
+      "¿Qué incluye el precio de partida?",
+      "Desde 755 € + IVA diseñamos y construimos hasta cinco secciones, con versión móvil, botón de WhatsApp, formulario y conexión con tu ficha de Google. El mantenimiento tiene su propio precio, desde 29 €/mes."
+    ],
+    [
+      "¿Y si necesito más secciones, un blog o varios idiomas?",
+      "Lo vemos al definir el alcance. Te detallamos el coste adicional por escrito antes de que decidas. Si lo pides durante el proyecto, acordamos el cambio antes de hacerlo."
+    ],
+    [
+      "¿Quién pone los textos y las fotos?",
+      "Tú nos entregas los textos y las imágenes de tu negocio. Te indicamos qué material hace falta en cada sección. La redacción completa y las sesiones de fotos quedan fuera del precio."
+    ],
+    [
+      "¿Qué pasa si no quedo conforme?",
+      "Primero revisamos el diseño contigo y nos das tu aprobación por escrito. Cuando la web ya se puede recorrer, tienes dos rondas de ajustes. Si algo no coincide con lo acordado, lo revisamos contigo antes de publicar."
+    ],
+    [
+      "¿De quién son el dominio y la web?",
+      "Son tuyos. El dominio se registra a tu nombre y recibes los archivos y los accesos de la web. Si decides cambiar de proveedor, conservas el control."
+    ],
+    [
+      "¿Dónde estará alojada mi web?",
+      "Podemos alojar tu web en un servidor de la Unión Europea. En el presupuesto te indicaremos el proveedor y el país del centro de datos. El alojamiento forma parte del mantenimiento desde 29 €/mes."
+    ]
+  ],
+  "related": [
+    [
+      "Modernizar tu negocio",
+      "Incorporar herramientas digitales a la forma en que atiendes y gestionas tu negocio.",
+      "servicios/modernizar/"
+    ],
+    [
+      "Atención fuera de horario",
+      "Ver cómo un asistente puede atender una consulta que llega desde la web cuando ya has cerrado.",
+      "servicios/atencion-fuera-de-horario/"
+    ]
+  ]
+}
