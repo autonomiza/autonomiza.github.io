@@ -14,7 +14,7 @@ const route = ['servicios',d.parent,d.slug].filter(Boolean).join('/')+'/';
 const parentCrumb = d.parent ? '<a href="'+url('servicios/'+d.parent+'/')+'">Mejora de procesos</a><span aria-hidden="true">›</span>' : '';
 const crumb='<nav class="crumbs" aria-label="Ruta de navegación"><a href="'+base+'">Inicio</a><span aria-hidden="true">›</span><a href="'+url('servicios/')+'">Servicios</a><span aria-hidden="true">›</span>'+parentCrumb+'<span aria-current="page">'+e(d.name)+'</span></nav>';
 function fullVideo(demo) {
- return '<video controls playsinline preload="none" poster="'+e(demo.cover)+'"><source src="'+e(demo.video)+'" type="video/mp4">'+(demo.captions ? '<track kind="captions" srclang="es" label="Español" src="'+e(demo.captions)+'" default>' : '')+'</video>';
+ return '<video controls playsinline preload="'+(demo.preloadMetadata ? 'metadata' : 'none')+'" poster="'+e(demo.cover)+'"><source src="'+e(demo.video)+'" type="video/mp4">'+(demo.captions ? '<track kind="captions" srclang="es" label="Español" src="'+e(demo.captions)+'" default>' : '')+'</video>';
 }
 function demoMedia(demo,id) {
  const img='<img src="'+e(demo.cover)+'" width="1920" height="1080" alt="">';
