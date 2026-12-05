@@ -127,3 +127,8 @@
   .top .brand img { width: 96px; }
   .top .actions { gap: 4px; }
 }
+
+@media (min-width: 931px) and (max-width: 1024px) {
+ .mast .top { padding-inline: 20px; gap: 8px; }
+ .mast nav { gap: 8px; }
+}

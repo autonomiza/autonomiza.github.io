@@ -80,9 +80,10 @@ if (menuToggle) {
  compact.addEventListener('change', closeNavigation);
 }
 
-const demoDialog = document.querySelector('.demo-viewer');
-if (demoDialog && typeof demoDialog.showModal === 'function') {
- const opener = document.querySelector('.demo-thumb');
+for (const opener of document.querySelectorAll('.demo-thumb')) {
+ const dialogId = opener.getAttribute('aria-controls') || 'demo-completa';
+ const demoDialog = document.getElementById(dialogId);
+ if (!demoDialog || typeof demoDialog.showModal !== 'function') continue;
  const video = demoDialog.querySelector('video');
  opener.setAttribute('aria-haspopup', 'dialog');
  opener.setAttribute('aria-controls', demoDialog.id);
