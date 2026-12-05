@@ -11,7 +11,8 @@ const close=fs.readFileSync(path.join(dir,'como-trabajo/index.html'),'utf8').mat
 const d=data, f=d.price;
 const crumb='<nav class="crumbs" aria-label="Ruta de navegación"><a href="'+base+'">Inicio</a><span aria-hidden="true">›</span><a href="'+url('servicios/')+'">Servicios</a><span aria-hidden="true">›</span><span aria-current="page">'+e(d.name)+'</span></nav>';
 const hero='<div class="service-intro">'+crumb+'<h1>'+e(d.name)+'</h1><p class="lead">'+d.intro.map(e).join(' <br>')+'</p><div class="service-actions">'+button('Cuéntanos tu caso')+wa+'</div></div>';
-const price='<section class="quote"><div class="price-side"><h2>'+e(f.lead)+'</h2><p class="amount"><small>Desde</small><strong>'+e(f.amount)+'</strong> <span>'+e(f.tax)+'</span></p></div><div><h3>Qué incluye</h3>'+list(f.features)+'</div><dl>'+f.terms.map(([label,txt])=>'<div><dt>'+e(label)+'</dt><dd>'+e(txt)+'</dd></div>').join('')+'</dl><p class="outside">'+e(f.outside)+'</p></section>';
+const pricePrefix=f.fixed ? '' : '<small>Desde</small>';
+const price='<section class="quote"><div class="price-side"><h2>'+e(f.lead)+'</h2><p class="amount">'+pricePrefix+'<strong>'+e(f.amount)+'</strong> <span>'+e(f.tax)+'</span></p></div><div><h3>Qué incluye</h3>'+list(f.features)+'</div><dl>'+f.terms.map(([label,txt])=>'<div><dt>'+e(label)+'</dt><dd>'+e(txt)+'</dd></div>').join('')+'</dl><p class="outside">'+e(f.outside)+'</p></section>';
 const existing=d.existing && section(d.existing.title,'<p>'+e(d.existing.text)+'</p><p>'+e(d.existing.offer)+'</p>'+button(d.existing.cta,'arrow'));
 const delivery=d.delivery && section(d.deliveryTitle || 'Qué te llevas al publicar',list(d.delivery));
 const phases=d.phases && section(d.phasesTitle || 'Cómo trabajamos','<ol class="service-phases">'+d.phases.map(([h,t,result])=>'<li><h3>'+e(h)+'</h3><p>'+e(t)+'</p><p class="receive"><strong>Qué recibes</strong> '+e(result)+'</p></li>').join('')+'</ol>');
@@ -30,7 +31,8 @@ function renderDemo(demo) {
  const interactive = demo.interactive ? '<a class="arrow" href="'+e(demo.interactive[1])+'">'+e(demo.interactive[0])+' →</a>' : '';
  return section(demo.headline,'<p>'+e(demo.intro)+'</p>'+clip)+section('La demo paso a paso',steps+full+interactive);
 }
-const main='<main id="contenido" class="wrap service-page">'+[hero,price,variant,existing,delivery,phases,fit,example,renderDemo(d.demo),faq,related,last].filter(Boolean).join('')+'</main>';
+const processExamples=(d.processExamples || []).map(([title,...paragraphs])=>section(title,paragraphs.map(text=>'<p>'+e(text)+'</p>').join(''))).join('');
+const main='<main id="contenido" class="wrap service-page">'+[hero,price,variant,existing,delivery,phases,processExamples,fit,example,renderDemo(d.demo),faq,related,last].filter(Boolean).join('')+'</main>';
 const currentLink='<a href="'+url('servicios/'+d.slug+'/')+'">';
 const pageLayout=layout.replace(/<div class="service-links">[\s\S]*?<\/div>/,menu=>menu.replace(currentLink,currentLink.slice(0,-1)+' aria-current="page">'));
 const html=pageLayout.replace(/<main id="contenido">[\s\S]*?<\/main>/,()=>main).replace(/<title>.*?<\/title>/,'<title>'+e(d.name)+' para autónomos y pymes · Autonomiza</title>').replace('</head>','<link rel="stylesheet" href="'+url('recursos-v2/ficha-servicio.css')+'"></head>').replace(/aria-current="page">Servicios/,'class="current">Servicios');
