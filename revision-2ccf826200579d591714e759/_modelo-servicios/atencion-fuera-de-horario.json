@@ -1,0 +1,75 @@
+{
+  "slug": "atencion-fuera-de-horario",
+  "name": "Atención fuera de horario",
+  "intro": [
+    "Cuando has cerrado, tus clientes pueden consultar una duda o pedir cita desde la web o WhatsApp. El asistente responde con la información que ha validado tu negocio."
+  ],
+  "price": {
+    "lead": "Puesta en marcha",
+    "amount": "450 €",
+    "tax": "+ IVA",
+    "features": [
+      "Respuestas a consultas en la web o en WhatsApp con la información que apruebas.",
+      "Oferta de huecos libres, reserva en tu calendario y aviso al responsable del negocio.",
+      "Paso de la consulta a una persona cuando falta información para responder."
+    ],
+    "terms": [
+      [
+        "Plazo y prueba",
+        "De 3 a 4 semanas. Lo probamos con preguntas reales de tus clientes y revisamos contigo qué debe pasar a una persona."
+      ],
+      [
+        "Presupuesto",
+        "Antes de empezar te dejamos por escrito el alcance, el plazo, el precio final, el mantenimiento y los costes externos."
+      ],
+      [
+        "Mantenimiento",
+        "59 €/mes, sin permanencia. Puedes darte de baja con 30 días de preaviso. Incluye el uso de la IA hasta un volumen normal para tu negocio. Si se supera el volumen acordado, lo hablamos contigo."
+      ]
+    ],
+    "outside": "Quedan fuera la atención telefónica, los cobros y las respuestas que tu negocio no haya validado. Los mensajes que cobra Meta se pagan aparte."
+  },
+  "demo": {
+    "headline": "Atender consultas cuando ya has cerrado",
+    "intro": "Alguien escribe a tu taller a las 21:40 para preguntar si hacéis un trabajo y cómo puede pedir cita. Con las respuestas que tú nos indiques, preparamos un asistente que pueda atender esa consulta en el momento. En la demostración puedes probarlo tú mismo haciendo de cliente de un taller ficticio.",
+    "clip": "taller.mp4",
+    "poster": "taller.webp",
+    "steps": [
+      [
+        "Lo que llega",
+        "El viernes a las 21:40, con el taller cerrado, un cliente pregunta cuánto cuesta la revisión pre-ITV de su Seat León."
+      ],
+      [
+        "Lo que propone el sistema",
+        "El asistente de IA consulta la información del taller. Responde qué incluye la revisión de 45 € y ofrece horas disponibles para reservar."
+      ],
+      [
+        "Lo que revisa una persona",
+        "El responsable del taller revisa con nosotros las respuestas y tarifas de partida. Si falta un dato, el asistente deja esa consulta a una persona. En la demo ocurre con el precio por hora."
+      ],
+      [
+        "El resultado",
+        "El cliente obtiene la información y puede elegir un hueco. Cuando reserva, la cita queda en el calendario y el taller recibe un aviso."
+      ]
+    ],
+    "video": "/assets/taller-demostracion.mp4",
+    "cover": "/assets/taller-demostracion-poster.jpg",
+    "captions": "/assets/taller-demostracion.es.vtt",
+    "interactive": [
+      "Probar el taller ficticio",
+      "/demo-taller/"
+    ]
+  },
+  "related": [
+    [
+      "Facturas de proveedor",
+      "Recibimos las facturas que llegan a tu correo y pasamos los datos del PDF al registro. Tú ves de un vistazo cuáles están listas para la gestoría y cuáles requieren revisión.",
+      "servicios/facturas-de-proveedor/"
+    ],
+    [
+      "Citas",
+      "Tus clientes reciben el recordatorio por WhatsApp y pueden confirmar o anular la cita. Seguimos trabajando con tu calendario de siempre.",
+      "servicios/citas/"
+    ]
+  ]
+}

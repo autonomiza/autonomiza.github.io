@@ -25,3 +25,15 @@ for(const v of document.querySelectorAll('.clip')){
  const obs=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){seen=true;play();obs.disconnect();}},{threshold:.35});obs.observe(v);
  motion.addEventListener('change',()=>{if(motion.matches)reset()});
 }
+const serviceMenu = document.querySelector('.service-menu');
+if (serviceMenu) {
+ document.addEventListener('click', event => {
+  if (!serviceMenu.contains(event.target)) serviceMenu.open = false;
+ });
+ serviceMenu.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+   serviceMenu.open = false;
+   serviceMenu.querySelector('summary').focus();
+  }
+ });
+}

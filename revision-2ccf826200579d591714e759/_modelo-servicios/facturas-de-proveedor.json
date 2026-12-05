@@ -1,0 +1,71 @@
+{
+  "slug": "facturas-de-proveedor",
+  "name": "Facturas de proveedor",
+  "intro": [
+    "Recibimos las facturas que llegan a tu correo y pasamos los datos del PDF al registro. Tú ves de un vistazo cuáles están listas para la gestoría y cuáles requieren revisión."
+  ],
+  "price": {
+    "lead": "Puesta en marcha",
+    "amount": "350 €",
+    "tax": "+ IVA",
+    "features": [
+      "Lectura de los PDF del correo y comprobación del NIF, de que los importes cuadran y de posibles duplicados.",
+      "Registro de cada factura y archivo del PDF por mes y proveedor.",
+      "Resumen mensual para la gestoría y aviso cuando algún dato necesita revisión."
+    ],
+    "terms": [
+      [
+        "Plazo y prueba",
+        "De 3 a 4 semanas. Antes de arrancar, comprobamos el registro y los avisos con facturas reales de tu negocio."
+      ],
+      [
+        "Presupuesto",
+        "Antes de empezar te dejamos por escrito el alcance, el plazo, el precio final, el mantenimiento y los costes externos."
+      ],
+      [
+        "Mantenimiento",
+        "49 €/mes, sin permanencia. Puedes darte de baja con 30 días de preaviso."
+      ]
+    ],
+    "outside": "Quedan fuera la introducción de facturas en tu programa de contabilidad o de gestión, los pagos y las facturas en papel sin escanear."
+  },
+  "demo": {
+    "headline": "Registrar facturas sin copiar los datos a mano",
+    "intro": "Te llega una factura en PDF, la abres y vuelves a escribir en tu registro los datos que ya aparecen en el documento. Podemos hacer que esos datos pasen directamente del PDF al registro. Tú ves qué facturas han entrado y cuáles conviene revisar por si alguna ha llegado dos veces.",
+    "clip": "facturas.mp4",
+    "poster": "facturas.webp",
+    "steps": [
+      [
+        "Lo que llega",
+        "Un proveedor envía una factura en PDF, digital o escaneada, al buzón del negocio."
+      ],
+      [
+        "Lo que propone el sistema",
+        "La IA extrae proveedor, número, fecha e importes. El sistema contrasta los datos y marca las posibles duplicadas o los totales que no cuadran."
+      ],
+      [
+        "Lo que revisa una persona",
+        "Tú o tu gestoría cotejáis el registro propuesto con el PDF original. En la demo podéis ver la factura PG-2026/01874 de 371,47 € y su segunda entrada marcada como duplicada."
+      ],
+      [
+        "El resultado",
+        "El original queda guardado y la segunda entrada no se cuenta dos veces. El resumen para la gestoría identifica las facturas que necesitan revisión."
+      ]
+    ],
+    "video": "/assets/facturas-demostracion.mp4",
+    "cover": "/assets/facturas-demostracion-poster.jpg",
+    "captions": "/assets/facturas-demostracion.es.vtt"
+  },
+  "related": [
+    [
+      "Citas",
+      "Tus clientes reciben el recordatorio por WhatsApp y pueden confirmar o anular la cita. Seguimos trabajando con tu calendario de siempre.",
+      "servicios/citas/"
+    ],
+    [
+      "Atención fuera de horario",
+      "Cuando has cerrado, tus clientes pueden consultar una duda o pedir cita desde la web o WhatsApp. El asistente responde con la información que ha validado tu negocio.",
+      "servicios/atencion-fuera-de-horario/"
+    ]
+  ]
+}

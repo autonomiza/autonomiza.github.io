@@ -1,0 +1,74 @@
+{
+  "slug": "citas",
+  "name": "Citas",
+  "intro": [
+    "Tus clientes reciben el recordatorio por WhatsApp y pueden confirmar o anular la cita. Seguimos trabajando con tu calendario de siempre."
+  ],
+  "price": {
+    "lead": "Recordatorios de citas",
+    "amount": "350 €",
+    "tax": "+ IVA",
+    "features": [
+      "Recordatorio por WhatsApp a partir de las citas de tu calendario.",
+      "Botones para que cada persona pueda confirmar o anular su cita desde el mensaje."
+    ],
+    "terms": [
+      [
+        "Plazo y prueba",
+        "De 3 a 4 semanas. Antes de arrancar, probamos contigo el recordatorio, la confirmación y la anulación."
+      ],
+      [
+        "Presupuesto",
+        "Antes de empezar te dejamos por escrito el alcance, el plazo, el precio final, el mantenimiento y los costes externos."
+      ],
+      [
+        "Mantenimiento",
+        "49 €/mes, sin permanencia. Puedes darte de baja con 30 días de preaviso."
+      ]
+    ],
+    "outside": "Quedan fuera el cambio de programa de citas y los recordatorios a personas que no tienen WhatsApp. Los mensajes que cobra Meta se pagan aparte."
+  },
+  "demo": {
+    "headline": "Cubrir una cita que se queda libre",
+    "intro": "Cuando alguien cancela una cita, te toca mirar la lista de espera y empezar a llamar. Podemos conectar esa lista con tu agenda para que, al quedar un hueco, se ofrezca a quien está esperando. Si esa persona acepta, el sistema comprueba que la hora sigue libre antes de confirmar.",
+    "clip": "citas.mp4",
+    "poster": "citas.webp",
+    "steps": [
+      [
+        "Lo que llega",
+        "Rubén cancela desde el recordatorio de WhatsApp. Queda libre la cita de las 16:00."
+      ],
+      [
+        "Lo que propone el sistema",
+        "Se ofrece ese hueco a la lista de espera. Con menos de seis horas de margen se avisa a tres personas a la vez."
+      ],
+      [
+        "Lo que revisa una persona",
+        "Irene ve la hora y decide si la acepta. Recepción se ocupa de las excepciones y puede cambiar la cita desde el calendario."
+      ],
+      [
+        "El resultado",
+        "Al recibir «¡Lo quiero!», el sistema vuelve a comprobar la agenda. Si el hueco sigue libre, lo asigna y confirma la cita."
+      ]
+    ],
+    "video": "/assets/citas-demostracion.mp4",
+    "cover": "/assets/citas-demostracion-poster.jpg",
+    "captions": "/assets/citas-demostracion.es.vtt"
+  },
+  "related": [
+    [
+      "Facturas de proveedor",
+      "Recibimos las facturas que llegan a tu correo y pasamos los datos del PDF al registro. Tú ves de un vistazo cuáles están listas para la gestoría y cuáles requieren revisión.",
+      "servicios/facturas-de-proveedor/"
+    ],
+    [
+      "Atención fuera de horario",
+      "Cuando has cerrado, tus clientes pueden consultar una duda o pedir cita desde la web o WhatsApp. El asistente responde con la información que ha validado tu negocio.",
+      "servicios/atencion-fuera-de-horario/"
+    ]
+  ],
+  "variant": {
+    "title": "Si también quieres cubrir las cancelaciones",
+    "text": "El sistema completo avisa a la lista de espera cuando se libera una cita. Si alguien la acepta, comprueba que la hora sigue libre antes de asignarla. Esta opción tiene presupuesto propio, aparte de los recordatorios. Es el recorrido que puedes ver en la demo."
+  }
+}
