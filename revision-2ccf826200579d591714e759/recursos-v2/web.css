@@ -30,3 +30,11 @@
 .start-cases a:hover,.start-cases a:focus-visible{color:var(--teal);text-decoration:underline}
 .start-cases a span{color:var(--teal)}
 @media(max-width:700px){.start-cases ul{grid-template-columns:1fr}}
+
+.founder-profile,.founder-area{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(28px,5vw,76px)}
+.founder-photo{width:100%;aspect-ratio:4/5;align-self:start;background:#eeeae2;border-radius:12px}
+.founder-copy h2{max-width:29ch}
+.founder-copy p{max-width:61ch}
+.founder-area{margin-top:clamp(28px,4vw,54px);padding-top:24px;border-top:1px solid var(--line);align-items:baseline}
+.founder-area p{margin:0;max-width:61ch}
+@media(max-width:700px){.founder-profile,.founder-area{grid-template-columns:1fr;gap:14px}.founder-photo{width:80px;aspect-ratio:4/5}.founder-area{gap:8px}}
