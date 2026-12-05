@@ -71,5 +71,47 @@
       "Tus clientes reciben el recordatorio por WhatsApp y pueden confirmar o anular la cita. Seguimos trabajando con tu calendario de siempre.",
       "servicios/citas/"
     ]
+  ],
+  "existing": {
+    "title": "Si ya tienes un chat o WhatsApp Business",
+    "text": "Tus clientes pueden seguir escribiéndote donde ya lo hacen. Revisamos cómo está conectado tu chat o tu cuenta de WhatsApp Business antes de proponerte cambios.",
+    "offer": "Si tu canal ya resuelve las consultas habituales y te deja las citas en la agenda, vemos contigo si queda algo que merezca la pena mejorar.",
+    "cta": "Cuéntanos tu caso"
+  },
+  "audience": [
+    [
+      "Para quién es",
+      "Para negocios que dan cita y reciben por la web o WhatsApp las mismas preguntas sobre precios, horarios o servicios, justo cuando están cerrados o tienen las manos ocupadas."
+    ],
+    [
+      "Para quién no es",
+      "Si apenas recibes consultas, la cuota puede no compensarte. Un diagnóstico o un presupuesto complejo necesita a un profesional. Si lo que necesitas es atender llamadas telefónicas, este servicio tampoco encaja."
+    ]
+  ],
+  "faq": [
+    [
+      "¿Qué pasa si le preguntan algo que no sabe?",
+      "Responde a lo que puede con la información que has aprobado y deja la duda pendiente para una persona. En la demo explica la revisión pre-ITV y deja que el taller confirme el precio por hora."
+    ],
+    [
+      "¿Puede inventarse respuestas?",
+      "Sí, la IA puede equivocarse. La configuramos para responder con tus datos y derivar las dudas. Antes de arrancar la probamos con preguntas reales, incluidas algunas cuya respuesta no le has dado."
+    ],
+    [
+      "¿Puedo ver lo que ha contestado?",
+      "Sí. En el registro de consultas puedes leer el mensaje del cliente y la respuesta que dio el asistente."
+    ],
+    [
+      "¿Se dice que es un asistente?",
+      "Sí, siempre. Quien abre el chat sabe desde el principio que le responde un asistente de IA."
+    ],
+    [
+      "¿Cuánto uso de IA entra en la cuota?",
+      "Los 59 €/mes incluyen el uso de IA hasta el volumen que acordemos por escrito para tu negocio. Lo calculamos con tus consultas habituales. Si lo superas, lo hablamos contigo."
+    ],
+    [
+      "¿Quién ve las conversaciones?",
+      "Tu equipo puede consultar el registro. El proveedor de IA procesa la consulta para responder y, si usas WhatsApp, el mensaje también pasa por Meta. Antes de activar el servicio te explicamos quién puede acceder desde Autonomiza y qué recibe cada proveedor."
+    ]
   ]
 }

@@ -70,5 +70,47 @@
   "variant": {
     "title": "Si también quieres cubrir las cancelaciones",
     "text": "El sistema completo avisa a la lista de espera cuando se libera una cita. Si alguien la acepta, comprueba que la hora sigue libre antes de asignarla. Esta opción tiene presupuesto propio, aparte de los recordatorios. Es el recorrido que puedes ver en la demo."
-  }
+  },
+  "existing": {
+    "title": "Si ya tienes un programa de citas",
+    "text": "Miramos contigo el último recordatorio que envió tu agenda y qué pasó cuando el cliente respondió.",
+    "offer": "A veces basta con ajustar una opción de tu programa. Si ya avisa a tiempo y recoge las respuestas como necesitas, te lo diremos.",
+    "cta": "Cuéntanos tu caso"
+  },
+  "audience": [
+    [
+      "Para quién es",
+      "Para clínicas, centros de fisioterapia o estética, talleres y peluquerías que trabajan con cita y pierden huecos porque alguien se olvida o avisa demasiado tarde."
+    ],
+    [
+      "Para quién no es",
+      "Si los recordatorios de tu programa ya funcionan bien, este servicio te aportará poco. También puede salirte más a cuenta seguir como hasta ahora si tienes pocas citas a la semana o si tu clientela apenas usa WhatsApp."
+    ]
+  ],
+  "faq": [
+    [
+      "¿Tengo que cambiar de agenda?",
+      "Partimos de tu agenda habitual. Antes de presupuestar comprobamos que podamos leer las citas y registrar las confirmaciones y anulaciones."
+    ],
+    [
+      "¿Cuánto cobra WhatsApp por los mensajes?",
+      "Los mensajes que cobra Meta van aparte de los 49 €/mes. La tarifa depende del país del destinatario y del tipo de mensaje. Con tus citas de un mes te damos una estimación por escrito antes de empezar."
+    ],
+    [
+      "¿Y si el cliente no tiene WhatsApp?",
+      "El recordatorio no le llega por este sistema. Puedes seguir llamándole o avisándole por el canal que usabas hasta ahora."
+    ],
+    [
+      "¿Puede cambiar la cita contestando?",
+      "Desde el recordatorio puede confirmar o anular con un botón. Si necesita otra hora, la acuerda con recepción. La oferta de huecos a la lista de espera pertenece al sistema completo."
+    ],
+    [
+      "¿Qué pasa si un día falla?",
+      "Tu agenda sigue disponible y recepción puede gestionar las citas a mano. Si WhatsApp notifica que un mensaje no se ha entregado, el sistema envía un aviso para que puedas contactar con esa persona."
+    ],
+    [
+      "¿Quién ve los datos de mis clientes?",
+      "Tu equipo consulta la agenda. Para enviar el recordatorio, el sistema usa el teléfono y los datos de la cita, y WhatsApp tramita el mensaje. Antes de conectarlo te explicamos los accesos que necesita Autonomiza."
+    ]
+  ]
 }

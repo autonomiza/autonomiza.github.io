@@ -67,5 +67,47 @@
       "Cuando has cerrado, tus clientes pueden consultar una duda o pedir cita desde la web o WhatsApp. El asistente responde con la información que ha validado tu negocio.",
       "servicios/atencion-fuera-de-horario/"
     ]
+  ],
+  "existing": {
+    "title": "Si ya tienes un programa de gestión",
+    "text": "Enséñanos qué pasa cuando llega una factura al correo. Si tu programa ya la lee, nos fijamos en lo que todavía tienes que hacer a mano.",
+    "offer": "Si con lo que tienes ya queda registrada y lista para la gestoría, te diremos que puedes ahorrarte este servicio.",
+    "cta": "Cuéntanos tu caso"
+  },
+  "audience": [
+    [
+      "Para quién es",
+      "Para almacenes, talleres, distribuidoras y comercios que reciben facturas de varios proveedores por correo y tienen a alguien copiando los datos para la gestoría."
+    ],
+    [
+      "Para quién no es",
+      "Si recibes muy pocas facturas al mes, el tiempo que ahorras puede no cubrir la cuota. Tampoco encaja si buscas llevar toda la contabilidad, pagar facturas o trabajar con papel que no puedes escanear."
+    ]
+  ],
+  "faq": [
+    [
+      "¿Tengo que cambiar de programa o de correo?",
+      "Puedes seguir con tu programa. Comprobamos primero si podemos leer los PDF desde tu buzón. Los datos se apuntan en un registro aparte."
+    ],
+    [
+      "¿Qué pasa con las facturas en papel?",
+      "Puedes escanearlas y enviarlas al buzón en un PDF legible. Si casi todas llegan en papel, conviene contar también el tiempo que tardarías en escanearlas."
+    ],
+    [
+      "¿Mi gestoría tiene que cambiar algo?",
+      "Puede seguir usando su programa. Recibe por correo el resumen mensual y los PDF. Antes de empezar vemos con ella si ese formato le sirve."
+    ],
+    [
+      "¿Qué pasa si la IA lee mal un dato?",
+      "Si los importes no cuadran o aparece una posible duplicada, el registro indica el motivo. Puede pasar algún error sin aviso. Tú o tu gestoría podéis cotejar el dato con el PDF original."
+    ],
+    [
+      "¿Quién ve mis facturas?",
+      "Tu negocio tiene acceso al registro y tu gestoría recibe el resumen y los PDF. La herramienta de lectura procesa el documento. Antes de conectar tu buzón te explicamos qué proveedores intervienen y qué permisos necesita Autonomiza."
+    ],
+    [
+      "¿Esto sirve para VERI*FACTU?",
+      "No. VERI*FACTU se refiere a las facturas que emites. Este servicio ordena las facturas que recibes de tus proveedores."
+    ]
   ]
 }
