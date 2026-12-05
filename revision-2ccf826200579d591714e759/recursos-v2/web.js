@@ -16,6 +16,7 @@ if(form){
   }catch{status.textContent='No hemos podido confirmar el envío. Conservamos el texto aquí. Puedes escribir a hola@autonomiza.es o usar WhatsApp.';}
   finally{clearTimeout(timeout);button.disabled=false;sending=false;}
  });
+ form.querySelector('button[type="submit"]').disabled=false;
 }
 for(const v of document.querySelectorAll('.clip')){
  const motion=matchMedia('(prefers-reduced-motion: reduce)'),hover=matchMedia('(hover: hover) and (pointer: fine)');let seen=false;
