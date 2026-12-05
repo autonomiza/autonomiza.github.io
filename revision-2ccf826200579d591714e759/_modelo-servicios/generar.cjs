@@ -31,7 +31,12 @@ const existing=d.existing && section(d.existing.title,'<p>'+e(d.existing.text)+'
 const delivery=d.delivery && section(d.deliveryTitle || 'Qué te llevas al publicar',list(d.delivery));
 const phases=d.phases && section(d.phasesTitle || 'Cómo trabajamos','<ol class="service-phases">'+d.phases.map(([h,t,result])=>'<li><h3>'+e(h)+'</h3><p>'+e(t)+'</p><p class="receive"><strong>Qué recibes</strong> '+e(result)+'</p></li>').join('')+'</ol>');
 const fit=d.audience && section(d.audienceTitle || '¿Encaja con tu negocio?','<div class="fit">'+d.audience.map(([h,t])=>'<div><h3>'+e(h)+'</h3><p>'+e(t)+'</p></div>').join('')+'</div>');
-const ex=d.example;const example=ex && section(d.exampleTitle || 'Un ejemplo real','<div class="real"><h3>'+e(ex.name)+'</h3><p>'+e(ex.text)+'</p><a class="arrow" href="'+e(ex.url)+'">'+e(ex.link)+' ↗</a></div>');
+function linkAttributes(href) {
+ const destination = new URL(href, 'https://autonomiza.es');
+ const external = /^https?:$/.test(destination.protocol) && !['autonomiza.es', 'www.autonomiza.es'].includes(destination.hostname);
+ return 'href="'+e(href)+'"' + (external ? ' target="_blank" rel="noopener noreferrer"' : '');
+}
+const ex=d.example;const example=ex && section(d.exampleTitle || 'Un ejemplo real','<div class="real"><h3>'+e(ex.name)+'</h3><p>'+e(ex.text)+'</p><a class="arrow" '+linkAttributes(ex.url)+'>'+e(ex.link)+' ↗</a></div>');
 const faq=d.faq && section('Preguntas frecuentes',d.faq.map(([q,a])=>'<details><summary>'+e(q)+'</summary><p>'+e(a)+'</p></details>').join(''));
 const related=section('Otros servicios relacionados',d.related.map(([h,t,r])=>'<article class="related"><h3><a href="'+url(r)+'">'+e(h)+' →</a></h3><p>'+e(t)+'</p></article>').join(''));
 const last=section('Cómo empezamos',close+'<div class="service-actions">'+button('Cuéntanos tu caso')+wa+'</div>','service-close');
@@ -42,7 +47,7 @@ function renderDemo(demo) {
  const clip = '<video class="clip" width="640" height="524" muted playsinline preload="none" data-src="'+resource(demo.clip)+'" poster="'+resource(demo.poster)+'" aria-label="Escena de '+e(d.name)+'"></video>';
  const steps = '<ol class="service-phases">'+demo.steps.map(([title,text])=>'<li><h3>'+e(title)+'</h3><p>'+e(text)+'</p></li>').join('')+'</ol>';
  const full = demo.featuredDuration ? '' : '<details class="full"><summary>Ver demo completa</summary>'+fullVideo(demo)+'</details>';
- const interactive = demo.interactive ? '<a class="arrow" href="'+e(demo.interactive[1])+'">'+e(demo.interactive[0])+' →</a>' : '';
+ const interactive = demo.interactive ? '<a class="arrow" '+linkAttributes(demo.interactive[1])+'>'+e(demo.interactive[0])+' →</a>' : '';
  return section(demo.headline,'<p>'+e(demo.intro)+'</p>'+clip)+section('La demo paso a paso',steps+full+interactive);
 }
 const processExamples=(d.processExamples || []).map(([title,...paragraphs])=>section(title,paragraphs.map(text=>'<p>'+e(text)+'</p>').join(''))).join('');
@@ -50,5 +55,5 @@ const main='<main id="contenido" class="wrap service-page">'+[hero,price,variant
 const currentLink='<a href="'+url('servicios/'+d.slug+'/')+'">';
 const pageLayout=layout.replace(/<div class="service-links">[\s\S]*?<\/div>/,menu=>menu.replace(currentLink,currentLink.slice(0,-1)+' aria-current="page">'));
 const html=pageLayout.replace(/<main id="contenido">[\s\S]*?<\/main>/,()=>main).replace(/<title>.*?<\/title>/,'<title>'+e(d.name)+' para autónomos y pymes · Autonomiza</title>').replace('</head>','<link rel="stylesheet" href="'+url('recursos-v2/ficha-servicio.css')+'"></head>').replace(/aria-current="page">Servicios/,'class="current">Servicios');
-const dest=path.join(dir,'servicios',d.slug);fs.mkdirSync(dest,{recursive:true});const output=d.demo?.featuredDuration ? html.replace('recursos-v2/ficha-servicio.css"', 'recursos-v2/ficha-servicio.css?v=miniatura-2"').replace('recursos-v2/web.js"', 'recursos-v2/web.js?v=miniatura-2"') : html;
+const dest=path.join(dir,'servicios',d.slug);fs.mkdirSync(dest,{recursive:true});const output=d.demo?.featuredDuration ? html.replace('recursos-v2/ficha-servicio.css"', 'recursos-v2/ficha-servicio.css?v=miniatura-2"') : html;
 fs.writeFileSync(path.join(dest,'index.html'),output);
