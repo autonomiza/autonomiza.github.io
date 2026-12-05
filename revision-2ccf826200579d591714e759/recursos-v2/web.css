@@ -16,3 +16,10 @@
 
 .levels>.web-note{grid-column:1/-1;border-top:1px solid var(--line);padding:12px 4px;text-decoration:none}
 .levels>.web-note small{display:block;color:var(--muted);font-size:.87rem;font-weight:400;margin-top:3px}
+
+.service-children{list-style:none;padding:0 0 0 12px;margin:0 0 6px 5px;border-left:1px solid var(--line)}
+.top nav .service-children a{display:block;font-size:.86rem;padding:5px 6px}
+.top nav .service-links>a:last-child{font-size:.87rem;color:var(--teal);border-top:1px solid var(--line)}
+.catalog-cases{padding-inline-start:1.2em;margin:1em 0}
+.catalog-cases li+li{margin-top:.4em}
+@media(min-width:701px){.levels{grid-template-columns:repeat(2,minmax(0,1fr))}}
