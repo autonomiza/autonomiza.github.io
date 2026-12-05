@@ -88,5 +88,15 @@
       "Si el atasco está en copiar facturas del correo al registro, puedes ver cómo funciona la lectura y la comprobación de los PDF.",
       "servicios/facturas-de-proveedor/"
     ]
+  ],
+  "mountedExamples": [
+    [
+      "Pedidos",
+      "servicios/mejorar/pedidos/"
+    ],
+    [
+      "Presupuestos",
+      "servicios/mejorar/presupuestos/"
+    ]
   ]
 }

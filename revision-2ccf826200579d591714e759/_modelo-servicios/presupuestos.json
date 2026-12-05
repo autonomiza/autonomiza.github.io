@@ -1,0 +1,82 @@
+{
+  "name": "Presupuestos",
+  "slug": "presupuestos",
+  "parent": "mejorar",
+  "intro": [
+    "Presupuestos ajustados a lo que pide cada cliente. El cliente pide precio por WhatsApp, el sistema lo prepara con tu tarifa y lo deja para que una persona lo revise. Cuando lo apruebas, el cliente recibe el PDF por WhatsApp."
+  ],
+  "price": {
+    "review": "150 € + IVA, que se descuenta si contratas la mejora. Vamos al almacén, vemos cómo preparáis hoy los presupuestos y en una semana te damos por escrito qué cambiaríamos, el plazo y cuánto costaría. La primera conversación por teléfono es gratis.",
+    "maintenance": "cuota mensual sin permanencia; el importe va en el presupuesto."
+  },
+  "existing": {
+    "title": "Si ya tienes un programa de gestión",
+    "text": "Seguimos usando tu tarifa: no hace falta pasarla a otro sitio. Si tu programa ya prepara y envía los presupuestos solo, te lo diremos y no te hará falta este servicio."
+  },
+  "audience": [
+    [
+      "Para quién es",
+      "Almacenes, distribuidoras e instaladores que reciben muchas peticiones de precio por WhatsApp y las preparan a mano, línea a línea, buscando cada precio en la tarifa."
+    ],
+    [
+      "Para quién no es",
+      "Si cada presupuesto necesita una visita o un cálculo técnico a medida, el sistema solo te ahorra una parte. Tampoco es para mandar presupuestos sin que nadie los revise."
+    ]
+  ],
+  "demo": {
+    "cover": "/revision-2ccf826200579d591714e759/recursos-v2/Presupuestos_muestra.jpg",
+    "video": "",
+    "featuredDuration": "",
+    "steps": [
+      [
+        "Lo que llega",
+        "Un cliente pide por WhatsApp: 18 cajas de azulejo blanco 20x20, 6 sacos de cemento cola, 2 de rejuntado gris y 12 placas de pladur verde."
+      ],
+      [
+        "Lo que propone el sistema",
+        "Encuentra cada producto en el catálogo, lo valora con la tarifa (400,75 € con IVA) y lo apunta en la hoja de presupuestos como «Pendiente de revisar». Al cliente le confirma que lo ha recibido, sin darle precio."
+      ],
+      [
+        "Lo que revisa una persona",
+        "Las líneas y los importes. Si algo no cuadra, se corrige en la hoja. Para aprobarlo basta con poner «Aprobado»."
+      ],
+      [
+        "El resultado",
+        "El sistema genera el PDF definitivo y se lo envía al cliente por WhatsApp, con el total y la validez. En la hoja queda como «Enviado al cliente»."
+      ]
+    ],
+    "cardText": "Presupuestos ajustados a lo que pide cada cliente, preparados con la tarifa y aprobados por una persona antes de enviarlos.",
+    "headline": "Presupuestos sin buscar precios a mano",
+    "intro": "El cliente pregunta cuánto le sale alicatar un baño. Alguien busca cada producto en la tarifa, lo suma y lo pasa a limpio. Con este sistema el presupuesto llega preparado y la persona solo lo revisa. Al cliente no se le da ningún precio hasta que alguien lo aprueba."
+  },
+  "faq": [
+    [
+      "¿Se envía algún presupuesto sin revisar?",
+      "No. Hasta que una persona lo aprueba, al cliente no le llega ningún precio."
+    ],
+    [
+      "¿Puedo cambiar una línea antes de enviarlo?",
+      "Sí. Se corrige en la hoja y, al aprobarlo, el PDF sale con los datos corregidos."
+    ],
+    [
+      "¿Y si el cliente tarda días en contestar?",
+      "Por las normas de WhatsApp, pasadas 24 horas desde su último mensaje solo se le puede escribir con plantillas aprobadas. Lo dejamos preparado para cada negocio y, mientras tanto, la hoja avisa si un presupuesto no se ha podido enviar."
+    ],
+    [
+      "¿Se usan mis precios?",
+      "Sí, los de tu tarifa. En la demo el catálogo y los precios son inventados."
+    ]
+  ],
+  "related": [
+    [
+      "Pedidos",
+      "",
+      "servicios/mejorar/pedidos/"
+    ],
+    [
+      "Facturas de proveedor",
+      "",
+      "servicios/facturas-de-proveedor/"
+    ]
+  ]
+}

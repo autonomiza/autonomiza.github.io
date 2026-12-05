@@ -1,0 +1,82 @@
+{
+  "name": "Pedidos",
+  "slug": "pedidos",
+  "parent": "mejorar",
+  "intro": [
+    "Los pedidos llegan por WhatsApp, por teléfono o en el mostrador, como siempre. El sistema los lee, los apunta, prepara el albarán y deja el archivo listo para tu programa de gestión. Lo que no tiene claro no lo adivina: lo marca para que lo revise una persona."
+  ],
+  "price": {
+    "review": "150 € + IVA, que se descuenta si contratas la mejora. Vamos al almacén, vemos cómo os llegan hoy los pedidos y en una semana te damos por escrito qué cambiaríamos, el plazo y cuánto costaría. La primera conversación por teléfono es gratis.",
+    "maintenance": "cuota mensual sin permanencia; el importe va en el presupuesto."
+  },
+  "existing": {
+    "title": "Si ya tienes un programa de gestión",
+    "text": "No lo cambiamos. El sistema prepara un archivo para importar el pedido en tu programa, para que nadie lo vuelva a teclear. Si tu programa ya recibe los pedidos por WhatsApp y los apunta solo, te diremos que este servicio no te hace falta."
+  },
+  "audience": [
+    [
+      "Para quién es",
+      "Almacenes de materiales, distribuidoras, ferreterías y suministros que reciben pedidos por WhatsApp, por teléfono o en el mostrador y tienen a alguien pasándolos a mano: del cuaderno al programa y del programa al albarán."
+    ],
+    [
+      "Para quién no es",
+      "Si recibes pocos pedidos y todos llegan ya por tu tienda online, no compensa. Tampoco es para cambiar entero tu programa de gestión."
+    ]
+  ],
+  "demo": {
+    "cover": "/revision-2ccf826200579d591714e759/recursos-v2/Pedidos_muestra.jpg",
+    "video": "",
+    "featuredDuration": "",
+    "steps": [
+      [
+        "Lo que llega",
+        "Un pedido por WhatsApp en texto, en audio o como foto de la hoja del cuaderno del mostrador."
+      ],
+      [
+        "Lo que propone el sistema",
+        "La IA transcribe el audio o lee la foto y busca cada producto en el catálogo. El sistema calcula los importes con la tarifa del almacén, lo apunta en la hoja de pedidos y le manda al cliente el resumen para que conteste SÍ o NO."
+      ],
+      [
+        "Lo que revisa una persona",
+        "Lo que el sistema no tiene claro. En la demo, un cliente pide por audio «un palé de ladrillos del 20». No existe con ese nombre, así que el sistema no lo apunta: deja la línea marcada, propone «¿bloque del 20?» y lo confirma alguien del almacén."
+      ],
+      [
+        "El resultado",
+        "El pedido queda en la hoja con su estado (pendiente, confirmado o para revisar), el albarán en PDF y el archivo para importar en el programa de gestión. Al cliente le llega la confirmación por WhatsApp."
+      ]
+    ],
+    "cardText": "Pedidos por WhatsApp, audio o foto del cuaderno: se apuntan solos y sale el albarán.",
+    "headline": "Pedidos que no hay que volver a escribir",
+    "intro": "El cliente te manda un audio desde la obra. Alguien lo escucha, lo apunta en el cuaderno y luego lo teclea en el programa. Si algo no se entendió, el error aparece al cargar el camión. Con este sistema el pedido se apunta una sola vez, el cliente recibe el resumen con el precio para confirmarlo y lo dudoso sale marcado antes de preparar nada."
+  },
+  "faq": [
+    [
+      "¿Tengo que cambiar de programa?",
+      "No. Te preparamos un archivo para importar y, si tu programa lo permite, buscamos cómo conectarlo."
+    ],
+    [
+      "¿Y si el cliente escribe mal o pide algo que no tenemos?",
+      "No se apunta a ciegas. La línea queda marcada para que la revise una persona y al cliente se le dice que le llamáis para aclararlo."
+    ],
+    [
+      "¿Sirve para los pedidos que llegan por teléfono o en el mostrador?",
+      "Sí. Quien los atiende manda la foto de la hoja o un audio al mismo WhatsApp y el pedido entra por la misma puerta."
+    ],
+    [
+      "¿Se usan mis precios?",
+      "Sí, los de tu tarifa. En la demo el catálogo y los precios son inventados."
+    ]
+  ],
+  "related": [
+    [
+      "Presupuestos",
+      "",
+      "servicios/mejorar/presupuestos/"
+    ],
+    [
+      "Facturas de proveedor",
+      "",
+      "servicios/facturas-de-proveedor/"
+    ]
+  ]
+}
