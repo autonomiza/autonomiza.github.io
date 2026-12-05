@@ -1,4 +1,19 @@
 'use strict';
+
+// La revisión comparte dominio con la web pública. Solo la versión publicada carga el medidor.
+const publicWebsite = ['https://autonomiza.es', 'https://www.autonomiza.es'].includes(location.origin);
+const publicBundle = new URL(document.currentScript.src).pathname === '/recursos-v2/web.js';
+if (publicWebsite && publicBundle && !/^\/revision(?:[-/]|$)/i.test(location.pathname) && !document.querySelector('script[data-website-id]')) {
+ const tracker = document.createElement('script');
+ tracker.defer = true;
+ tracker.src = 'https://estadisticas.autonomiza.es/script.js';
+ tracker.dataset.websiteId = 'd01ed44f-4e35-489d-9b4b-0dfe51b00805';
+ tracker.dataset.domains = 'autonomiza.es,www.autonomiza.es';
+ tracker.dataset.doNotTrack = 'true';
+ tracker.dataset.excludeHash = 'true';
+ document.head.append(tracker);
+}
+
 const form=document.querySelector('#contact-form');
 if(form){
  const opened=Date.now(); let sending=false;
