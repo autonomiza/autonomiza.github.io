@@ -10,7 +10,14 @@ const section=(heading,body,cls='')=>'<section class="service-section '+cls+'"><
 const close=fs.readFileSync(path.join(dir,'como-trabajo/index.html'),'utf8').match(/<h2>Cómo empezamos<\/h2>(<p>[\s\S]*?<\/p>)/)[1];
 const d=data, f=d.price;
 const crumb='<nav class="crumbs" aria-label="Ruta de navegación"><a href="'+base+'">Inicio</a><span aria-hidden="true">›</span><a href="'+url('servicios/')+'">Servicios</a><span aria-hidden="true">›</span><span aria-current="page">'+e(d.name)+'</span></nav>';
-const hero='<div class="service-intro">'+crumb+'<h1>'+e(d.name)+'</h1><p class="lead">'+d.intro.map(e).join(' <br>')+'</p><div class="service-actions">'+button('Cuéntanos tu caso')+wa+'</div></div>';
+function fullVideo(demo) {
+ return '<video controls playsinline preload="none" poster="'+e(demo.cover)+'"><source src="'+e(demo.video)+'" type="video/mp4"><track kind="captions" srclang="es" label="Español" src="'+e(demo.captions)+'" default></video>';
+}
+function featuredDemo(demo) {
+ if (!demo?.featuredDuration) return '';
+ return '<div class="featured-demo">'+fullVideo(demo)+'<button class="demo-play" type="button" hidden aria-label="Reproducir la demo de '+e(d.name)+', '+e(demo.featuredDuration)+'"><span aria-hidden="true">▶</span> Ver la demo · '+e(demo.featuredDuration)+'</button></div>';
+}
+const hero='<div class="service-intro">'+crumb+'<h1>'+e(d.name)+'</h1><p class="lead">'+d.intro.map(e).join(' <br>')+'</p>'+featuredDemo(d.demo)+'<div class="service-actions">'+button('Cuéntanos tu caso')+wa+'</div></div>';
 const pricePrefix=f.fixed ? '' : '<small>Desde</small>';
 const price='<section class="quote"><div class="price-side"><h2>'+e(f.lead)+'</h2><p class="amount">'+pricePrefix+'<strong>'+e(f.amount)+'</strong> <span>'+e(f.tax)+'</span></p></div><div><h3>Qué incluye</h3>'+list(f.features)+'</div><dl>'+f.terms.map(([label,txt])=>'<div><dt>'+e(label)+'</dt><dd>'+e(txt)+'</dd></div>').join('')+'</dl><p class="outside">'+e(f.outside)+'</p></section>';
 const existing=d.existing && section(d.existing.title,'<p>'+e(d.existing.text)+'</p><p>'+e(d.existing.offer)+'</p>'+button(d.existing.cta,'arrow'));
@@ -27,7 +34,7 @@ function renderDemo(demo) {
  const resource = file => e(url('recursos-v2/'+file));
  const clip = '<video class="clip" width="640" height="524" muted playsinline preload="none" data-src="'+resource(demo.clip)+'" poster="'+resource(demo.poster)+'" aria-label="Escena de '+e(d.name)+'"></video>';
  const steps = '<ol class="service-phases">'+demo.steps.map(([title,text])=>'<li><h3>'+e(title)+'</h3><p>'+e(text)+'</p></li>').join('')+'</ol>';
- const full = '<details class="full"><summary>Ver demo completa</summary><video controls playsinline preload="none" poster="'+e(demo.cover)+'"><source src="'+e(demo.video)+'" type="video/mp4"><track kind="captions" srclang="es" label="Español" src="'+e(demo.captions)+'" default></video></details>';
+ const full = demo.featuredDuration ? '' : '<details class="full"><summary>Ver demo completa</summary>'+fullVideo(demo)+'</details>';
  const interactive = demo.interactive ? '<a class="arrow" href="'+e(demo.interactive[1])+'">'+e(demo.interactive[0])+' →</a>' : '';
  return section(demo.headline,'<p>'+e(demo.intro)+'</p>'+clip)+section('La demo paso a paso',steps+full+interactive);
 }
@@ -36,4 +43,5 @@ const main='<main id="contenido" class="wrap service-page">'+[hero,price,variant
 const currentLink='<a href="'+url('servicios/'+d.slug+'/')+'">';
 const pageLayout=layout.replace(/<div class="service-links">[\s\S]*?<\/div>/,menu=>menu.replace(currentLink,currentLink.slice(0,-1)+' aria-current="page">'));
 const html=pageLayout.replace(/<main id="contenido">[\s\S]*?<\/main>/,()=>main).replace(/<title>.*?<\/title>/,'<title>'+e(d.name)+' para autónomos y pymes · Autonomiza</title>').replace('</head>','<link rel="stylesheet" href="'+url('recursos-v2/ficha-servicio.css')+'"></head>').replace(/aria-current="page">Servicios/,'class="current">Servicios');
-const dest=path.join(dir,'servicios',d.slug);fs.mkdirSync(dest,{recursive:true});fs.writeFileSync(path.join(dest,'index.html'),html);
+const dest=path.join(dir,'servicios',d.slug);fs.mkdirSync(dest,{recursive:true});const output=d.demo?.featuredDuration ? html.replace('recursos-v2/ficha-servicio.css"', 'recursos-v2/ficha-servicio.css?v=video-1"').replace('recursos-v2/web.js"', 'recursos-v2/web.js?v=video-1"') : html;
+fs.writeFileSync(path.join(dest,'index.html'),output);

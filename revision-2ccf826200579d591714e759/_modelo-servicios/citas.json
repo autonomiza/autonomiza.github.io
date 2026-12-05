@@ -53,7 +53,8 @@
     ],
     "video": "/assets/citas-demostracion.mp4",
     "cover": "/assets/citas-demostracion-poster.jpg",
-    "captions": "/assets/citas-demostracion.es.vtt"
+    "captions": "/assets/citas-demostracion.es.vtt",
+    "featuredDuration": "1 min 35 s"
   },
   "related": [
     [

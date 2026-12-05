@@ -37,3 +37,17 @@ if (serviceMenu) {
   }
  });
 }
+
+for (const player of document.querySelectorAll('.featured-demo')) {
+ const video = player.querySelector('video');
+ const button = player.querySelector('.demo-play');
+ button.hidden = false;
+ button.addEventListener('click', () => {
+  video.play().then(() => video.focus()).catch(() => {
+   button.hidden = true;
+   video.focus();
+  });
+ });
+ video.addEventListener('play', () => { button.hidden = true; });
+ video.addEventListener('ended', () => { button.hidden = false; });
+}

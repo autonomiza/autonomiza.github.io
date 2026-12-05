@@ -54,7 +54,8 @@
     ],
     "video": "/assets/facturas-demostracion.mp4",
     "cover": "/assets/facturas-demostracion-poster.jpg",
-    "captions": "/assets/facturas-demostracion.es.vtt"
+    "captions": "/assets/facturas-demostracion.es.vtt",
+    "featuredDuration": "1 min 17 s"
   },
   "related": [
     [
