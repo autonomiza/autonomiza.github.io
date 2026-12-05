@@ -30,6 +30,7 @@
     "outside": "Quedan fuera la atención telefónica, los cobros y las respuestas que tu negocio no haya validado. Los mensajes que cobra Meta se pagan aparte."
   },
   "demo": {
+    "featuredDuration": "1 min 20 s",
     "headline": "Atender consultas cuando ya has cerrado",
     "intro": "Alguien escribe a tu taller a las 21:40 para preguntar si hacéis un trabajo y cómo puede pedir cita. Con las respuestas que tú nos indiques, preparamos un asistente que pueda atender esa consulta en el momento. En la demostración puedes probarlo tú mismo haciendo de cliente de un taller ficticio.",
     "clip": "taller.mp4",
