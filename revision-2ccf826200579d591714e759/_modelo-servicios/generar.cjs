@@ -49,7 +49,7 @@ function linkAttributes(href) {
  return 'href="'+e(href)+'"' + (external ? ' target="_blank" rel="noopener noreferrer"' : '');
 }
 const ex=d.example;const example=ex && section(d.exampleTitle || 'Un ejemplo real','<div class="real"><h3>'+e(ex.name)+'</h3><p>'+e(ex.text)+'</p><a class="arrow" '+linkAttributes(ex.url)+'>'+e(ex.link)+' ↗</a></div>');
-const faq=d.faq && section('Preguntas frecuentes',d.faq.map(([q,a])=>'<details><summary>'+e(q)+'</summary><p>'+e(a)+'</p></details>').join(''));
+const faq=d.faq && section('Preguntas frecuentes',d.faq.map(([q,a])=>'<details><summary>'+e(q)+'</summary><p>'+e(a)+'</p></details>').join(''),'faq');
 const related=section('Otros servicios relacionados',d.related.map(([h,t,r])=>'<article class="related"><h3><a href="'+url(r)+'">'+e(h)+' →</a></h3>'+(t ? '<p>'+e(t)+'</p>' : '')+'</article>').join(''));
 const last=section('Cómo empezamos',close+'<div class="service-actions">'+button('Cuéntanos tu caso')+wa+'</div>','service-close');
 const variant = d.variant && section(d.variant.title, '<p>'+e(d.variant.text)+'</p>');

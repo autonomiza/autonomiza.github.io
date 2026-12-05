@@ -199,3 +199,12 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 */
+
+.faq details{padding:0}
+.faq details:first-of-type{margin-top:1rem;border-top:1px solid var(--line)}
+.faq details>summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:44px;padding:14px 0;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:0 0 18px;height:18px;color:var(--teal);background:linear-gradient(currentColor,currentColor) center / 14px 2px no-repeat,linear-gradient(currentColor,currentColor) center / 2px 14px no-repeat}
+.faq details[open]>summary::after{transform:rotate(45deg)}
+.faq details>div,.faq details>p{padding-bottom:14px}
+@media (prefers-reduced-motion:no-preference){.faq summary::after{transition:transform .16s ease}}
