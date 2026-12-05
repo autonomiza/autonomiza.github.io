@@ -24,9 +24,9 @@
     ]
   ],
   "demo": {
-    "cover": "/revision-2ccf826200579d591714e759/recursos-v2/Pedidos_muestra.jpg",
-    "video": "",
-    "featuredDuration": "",
+    "cover": "/revision-2ccf826200579d591714e759/recursos-v2/demo-pedidos-portada.jpg",
+    "video": "/revision-2ccf826200579d591714e759/recursos-v2/demo-pedidos.mp4",
+    "featuredDuration": "1 min 15 s",
     "steps": [
       [
         "Lo que llega",
@@ -47,7 +47,8 @@
     ],
     "cardText": "Pedidos por WhatsApp, audio o foto del cuaderno: se apuntan solos y sale el albarán.",
     "headline": "Pedidos que no hay que volver a escribir",
-    "intro": "El cliente te manda un audio desde la obra. Alguien lo escucha, lo apunta en el cuaderno y luego lo teclea en el programa. Si algo no se entendió, el error aparece al cargar el camión. Con este sistema el pedido se apunta una sola vez, el cliente recibe el resumen con el precio para confirmarlo y lo dudoso sale marcado antes de preparar nada."
+    "intro": "El cliente te manda un audio desde la obra. Alguien lo escucha, lo apunta en el cuaderno y luego lo teclea en el programa. Si algo no se entendió, el error aparece al cargar el camión. Con este sistema el pedido se apunta una sola vez, el cliente recibe el resumen con el precio para confirmarlo y lo dudoso sale marcado antes de preparar nada.",
+    "preloadMetadata": true
   },
   "faq": [
     [

@@ -24,9 +24,9 @@
     ]
   ],
   "demo": {
-    "cover": "/revision-2ccf826200579d591714e759/recursos-v2/Presupuestos_muestra.jpg",
-    "video": "",
-    "featuredDuration": "",
+    "cover": "/revision-2ccf826200579d591714e759/recursos-v2/demo-presupuestos-portada.jpg",
+    "video": "/revision-2ccf826200579d591714e759/recursos-v2/demo-presupuestos.mp4",
+    "featuredDuration": "50 s",
     "steps": [
       [
         "Lo que llega",
@@ -47,7 +47,8 @@
     ],
     "cardText": "Presupuestos ajustados a lo que pide cada cliente, preparados con la tarifa y aprobados por una persona antes de enviarlos.",
     "headline": "Presupuestos sin buscar precios a mano",
-    "intro": "El cliente pregunta cuánto le sale alicatar un baño. Alguien busca cada producto en la tarifa, lo suma y lo pasa a limpio. Con este sistema el presupuesto llega preparado y la persona solo lo revisa. Al cliente no se le da ningún precio hasta que alguien lo aprueba."
+    "intro": "El cliente pregunta cuánto le sale alicatar un baño. Alguien busca cada producto en la tarifa, lo suma y lo pasa a limpio. Con este sistema el presupuesto llega preparado y la persona solo lo revisa. Al cliente no se le da ningún precio hasta que alguien lo aprueba.",
+    "preloadMetadata": true
   },
   "faq": [
     [
