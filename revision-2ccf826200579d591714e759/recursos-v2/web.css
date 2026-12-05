@@ -65,6 +65,8 @@
 .footer-columns .brand+p{margin:10px 0}
 .footer-columns ul{list-style:none;padding:0;margin:0}
 .footer-columns li+li{margin-top:5px}
+.footer-contact a{display:inline-flex;align-items:center;gap:7px;max-width:100%;vertical-align:middle}
+.footer-contact svg{display:block;flex:none}
 .footer-columns a,.footer-legal a{text-decoration:none}
 .footer-columns .footer-area a{text-decoration:underline}
 .footer-columns a:hover,.footer-columns a:focus-visible,.footer-legal a:hover,.footer-legal a:focus-visible{text-decoration:underline}
