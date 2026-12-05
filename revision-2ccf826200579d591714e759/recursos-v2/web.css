@@ -8,8 +8,11 @@
 .service-links{position:absolute;top:100%;left:0;z-index:4;display:grid;min-width:max-content;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);box-shadow:0 6px 20px #172b291a}
 .top nav .service-links a{padding:8px 4px;font-size:.92rem}
 .service-links a:hover{text-decoration:underline}
-.panel .web-note{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding-top:10px;font-size:.93rem;font-weight:500;line-height:1.4;color:var(--teal)}
-.panel .web-note span{font-size:1rem}
-.panel .web-note:hover{text-decoration:underline}
+:is(.panel,.levels) .web-note{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding-top:10px;font-size:.93rem;font-weight:500;line-height:1.4;color:var(--teal)}
+:is(.panel,.levels) .web-note span{font-size:1rem}
+:is(.panel,.levels) .web-note:hover{text-decoration:underline}
 .case-contact{padding-bottom:32px}
 @media(max-width:440px){.top nav{flex-wrap:wrap;justify-content:flex-start;column-gap:12px}.service-links{left:-36px}.service-menu summary{min-width:20px}}
+
+.levels>.web-note{grid-column:1/-1;border-top:1px solid var(--line);padding:12px 4px;text-decoration:none}
+.levels>.web-note small{display:block;color:var(--muted);font-size:.87rem;font-weight:400;margin-top:3px}
