@@ -13,11 +13,18 @@ const crumb='<nav class="crumbs" aria-label="Ruta de navegación"><a href="'+bas
 function fullVideo(demo) {
  return '<video controls playsinline preload="none" poster="'+e(demo.cover)+'"><source src="'+e(demo.video)+'" type="video/mp4"><track kind="captions" srclang="es" label="Español" src="'+e(demo.captions)+'" default></video>';
 }
-function featuredDemo(demo) {
- if (!demo?.featuredDuration) return '';
- return '<div class="featured-demo">'+fullVideo(demo)+'<button class="demo-play" type="button" hidden aria-label="Reproducir la demo de '+e(d.name)+', '+e(demo.featuredDuration)+'"><span aria-hidden="true">▶</span> Ver la demo · '+e(demo.featuredDuration)+'</button></div>';
+function introWithDemo(demo, lead) {
+ if (!demo?.featuredDuration) return lead;
+ const label='Ver la demo de '+e(d.name)+', '+e(demo.featuredDuration);
+ return '<div class="demo-intro-row">'+lead+
+  '<a class="demo-thumb" href="'+e(demo.video)+'" aria-label="'+label+'">'+
+  '<img src="'+e(demo.cover)+'" width="1920" height="1080" alt="">'+
+  '<span class="demo-thumb-label"><span aria-hidden="true">▶</span> Ver demo · '+e(demo.featuredDuration)+'</span></a></div>'+
+  '<dialog class="demo-viewer" id="demo-completa" aria-label="Demo de '+e(d.name)+'">'+
+  '<button class="demo-close" type="button" aria-label="Cerrar vídeo" autofocus>×</button>'+fullVideo(demo)+'</dialog>';
 }
-const hero='<div class="service-intro">'+crumb+'<h1>'+e(d.name)+'</h1><p class="lead">'+d.intro.map(e).join(' <br>')+'</p>'+featuredDemo(d.demo)+'<div class="service-actions">'+button('Cuéntanos tu caso')+wa+'</div></div>';
+const lead='<p class="lead">'+d.intro.map(e).join(' <br>')+'</p>';
+const hero='<div class="service-intro">'+crumb+'<h1>'+e(d.name)+'</h1>'+introWithDemo(d.demo,lead)+'<div class="service-actions">'+button('Cuéntanos tu caso')+wa+'</div></div>';
 const pricePrefix=f.fixed ? '' : '<small>Desde</small>';
 const price='<section class="quote"><div class="price-side"><h2>'+e(f.lead)+'</h2><p class="amount">'+pricePrefix+'<strong>'+e(f.amount)+'</strong> <span>'+e(f.tax)+'</span></p></div><div><h3>Qué incluye</h3>'+list(f.features)+'</div><dl>'+f.terms.map(([label,txt])=>'<div><dt>'+e(label)+'</dt><dd>'+e(txt)+'</dd></div>').join('')+'</dl><p class="outside">'+e(f.outside)+'</p></section>';
 const existing=d.existing && section(d.existing.title,'<p>'+e(d.existing.text)+'</p><p>'+e(d.existing.offer)+'</p>'+button(d.existing.cta,'arrow'));
@@ -43,5 +50,5 @@ const main='<main id="contenido" class="wrap service-page">'+[hero,price,variant
 const currentLink='<a href="'+url('servicios/'+d.slug+'/')+'">';
 const pageLayout=layout.replace(/<div class="service-links">[\s\S]*?<\/div>/,menu=>menu.replace(currentLink,currentLink.slice(0,-1)+' aria-current="page">'));
 const html=pageLayout.replace(/<main id="contenido">[\s\S]*?<\/main>/,()=>main).replace(/<title>.*?<\/title>/,'<title>'+e(d.name)+' para autónomos y pymes · Autonomiza</title>').replace('</head>','<link rel="stylesheet" href="'+url('recursos-v2/ficha-servicio.css')+'"></head>').replace(/aria-current="page">Servicios/,'class="current">Servicios');
-const dest=path.join(dir,'servicios',d.slug);fs.mkdirSync(dest,{recursive:true});const output=d.demo?.featuredDuration ? html.replace('recursos-v2/ficha-servicio.css"', 'recursos-v2/ficha-servicio.css?v=video-1"').replace('recursos-v2/web.js"', 'recursos-v2/web.js?v=video-1"') : html;
+const dest=path.join(dir,'servicios',d.slug);fs.mkdirSync(dest,{recursive:true});const output=d.demo?.featuredDuration ? html.replace('recursos-v2/ficha-servicio.css"', 'recursos-v2/ficha-servicio.css?v=miniatura-2"').replace('recursos-v2/web.js"', 'recursos-v2/web.js?v=miniatura-2"') : html;
 fs.writeFileSync(path.join(dest,'index.html'),output);

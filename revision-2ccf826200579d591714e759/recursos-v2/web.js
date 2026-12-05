@@ -38,16 +38,27 @@ if (serviceMenu) {
  });
 }
 
-for (const player of document.querySelectorAll('.featured-demo')) {
- const video = player.querySelector('video');
- const button = player.querySelector('.demo-play');
- button.hidden = false;
- button.addEventListener('click', () => {
-  video.play().then(() => video.focus()).catch(() => {
-   button.hidden = true;
-   video.focus();
-  });
+const demoDialog = document.querySelector('.demo-viewer');
+if (demoDialog && typeof demoDialog.showModal === 'function') {
+ const opener = document.querySelector('.demo-thumb');
+ const video = demoDialog.querySelector('video');
+ opener.setAttribute('aria-haspopup', 'dialog');
+ opener.setAttribute('aria-controls', demoDialog.id);
+ opener.addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  demoDialog.showModal();
+  video.play().catch(() => video.focus());
  });
- video.addEventListener('play', () => { button.hidden = true; });
- video.addEventListener('ended', () => { button.hidden = false; });
+ demoDialog.querySelector('.demo-close').addEventListener('click', () => demoDialog.close());
+ demoDialog.addEventListener('click', event => {
+  if (event.target !== demoDialog) return;
+  const rect = demoDialog.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) demoDialog.close();
+ });
+ demoDialog.addEventListener('close', () => {
+  video.pause();
+  video.currentTime = 0;
+  opener.focus({preventScroll:true});
+ });
 }
