@@ -45,15 +45,17 @@
 }
 @media (min-width: 900px) {
   .case-picker ul {
-    grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px;
-    padding-right: calc(44% + 22px); min-height: 320px;
+    grid-template-columns: repeat(2,minmax(0,1fr)) 44%; gap: 12px;
+    min-height: 320px;
   }
-  .case-picker li.is-selected { box-shadow: inset 4px 0 #258d7c; }
+  .case-picker li { display: contents; }
+  .case-picker .case-choice { border: 1px solid #c8d6cb; border-radius: 14px; background: #fcfaf5; }
+  .case-picker li.is-selected .case-choice { border-color: #408678; background: #d9f0e5; box-shadow: inset 4px 0 #258d7c; }
   .case-picker .case-choice { height: 100%; padding: 18px 17px; align-content: start;
     grid-template-columns: 24px minmax(0,1fr); grid-template-areas: "icon title" "description description"; gap: 8px; }
   .case-picker .case-choice strong { font-size: 1.06rem; }
   .case-picker .case-choice .case-arrow { display: none; }
-  .case-picker .case-result { position: absolute; inset: 0 0 0 auto; width: 44%; box-sizing: border-box;
+  .case-picker .case-result { grid-column: 3; grid-row: 1 / span 3; min-width: 0; gap: 14px; margin-left: 8px;
     padding: clamp(20px,2.2vw,30px); border-radius: 20px 20px 20px 5px; }
   .case-result h3 { display: block; margin: 0; color: inherit; font-size: clamp(1.3rem,2vw,1.7rem); line-height: 1.18; }
   .case-step { font-size: 1rem; gap: 10px; }
@@ -61,3 +63,21 @@
   .case-step + .case-step::before { top: 20px; }
 }
 
+
+.case-picker .case-example {
+  overflow-wrap: anywhere; border-radius: 10px; overflow: hidden;
+  color: #203d37; background: #fbf8ef; font-size: .94rem; line-height: 1.35;
+}
+.case-example .ex-line, .case-example .ex-answer,
+.case-example .ex-note, .case-example .ex-row { padding: 9px 13px; }
+.case-example .ex-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-variant-numeric: tabular-nums; }
+.case-example .ex-flag { background: #ffebba; color: #644800; padding: 2px 6px; border-radius: 4px; font-size: .87em; }
+.case-example .ex-row + .ex-note { border-top: 1px solid #e5dfcd; font-size: .9em; }
+.case-example .ex-answer { background: #e2f2e9; border-top: 1px solid #cadfd4; }
+.case-example small, .case-example .ex-meta { display: block; color: #29645a; font-size: .82em; font-weight: 650; margin-bottom: 3px; }
+.case-example .ex-reply { display: inline-block; border-radius: 7px; border: 1px solid #99beb0; padding: 2px 9px; color: #075b53; font-weight: 650; }
+@media (max-width: 899px) {
+  .case-picker .case-example { margin-top: 12px; font-size: .875rem; }
+  .case-example .ex-line, .case-example .ex-answer,
+  .case-example .ex-note, .case-example .ex-row { padding: 7px 10px; }
+}
