@@ -17,17 +17,29 @@ function collectSheet() {
   const quote = document.querySelector('.quote');
   const read = element => element.textContent.trim();
   const adjustments = document.querySelector('[data-ficha-ajustes]');
-  return {
-    title: read(document.querySelector('main h1')),
-    price: Array.from(quote.querySelector('.amount').children, read).join(' '),
-    rows: [
+  const amount = quote.querySelector('.amount');
+  const title = read(document.querySelector('main h1'));
+  const heading = read(quote.querySelector('h2'));
+  let price, rows;
+  if (amount) {
+    price = Array.from(amount.children, read).join(' ');
+    rows = [
       [read(quote.querySelector('h3')), Array.from(quote.querySelectorAll('.take li'), read)],
       ...Array.from(quote.querySelectorAll('dl > div'), row => [
         read(row.querySelector('dt')), [read(row.querySelector('dd'))]
-      ]),
-      [read(adjustments.querySelector('h3')), [read(adjustments.querySelector('p'))]],
-      ['Qué no incluye', [read(quote.querySelector('.outside'))]]
-    ],
+      ])
+    ];
+    if (adjustments) rows.push([read(adjustments.querySelector('h3')), [read(adjustments.querySelector('p'))]]);
+    rows.push([adjustments ? 'Qué no incluye' : 'Nota final', [read(quote.querySelector('.outside'))]]);
+  } else {
+    price = read(quote.querySelector('[data-ficha-precio]'));
+    rows = Array.from(quote.querySelectorAll('p'), paragraph => {
+      const label = read(paragraph.querySelector('strong'));
+      return [label.replace(/:$/, ''), [read(paragraph).slice(label.length).trim()]];
+    });
+  }
+  return {
+    title, price, rows, heading,
     logo: document.querySelector('header .brand img'),
     website: new URL('/', window.location.href).href,
     email: document.querySelector('footer a[href^="mailto:"]').href.slice(7)
@@ -61,6 +73,10 @@ async function makeSheet() {
 
   type(29, ink, 'bold');
   pdf.text(sheet.title, 18, 46);
+  if (!document.querySelector('[data-ficha-ajustes]')) {
+    type(11, muted);
+    pdf.text(sheet.heading, 18, 35);
+  }
   type(19, green, 'bold');
   pdf.text(sheet.price, 18, 58);
 
@@ -91,7 +107,8 @@ async function makeSheet() {
   const emailWidth = pdf.getTextWidth(sheet.email);
   pdf.textWithLink(sheet.email, 192 - emailWidth, 283, {url: 'mailto:' + sheet.email});
   const stamp = [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
-  pdf.save('Autonomiza-Diseno-web-' + stamp + '.pdf');
+  const name = sheet.title.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '-');
+  pdf.save('Autonomiza-' + name + '-' + stamp + '.pdf');
 }
 
 button.hidden = false;
