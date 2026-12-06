@@ -25,7 +25,7 @@
   position: absolute; top: 3.6cqw; left: 49.5%; width: 49.2%; min-height: 56cqw;
   display: block; box-sizing: border-box;
   padding: 3.5cqw 4.4cqw 4.9cqw 7.1cqw;
-  transform-origin: 0 0; transform: rotate(4.6deg) skewX(-7deg);
+  transform-origin: 0 0; transform: perspective(320cqw) rotateZ(4.7deg) rotateY(-17deg) rotateX(21deg);
   text-decoration: none; color: #15291c; border-radius: 2px;
   background:
     linear-gradient(90deg, transparent 6.8%, #65503520 7.2%, #fff8e966 8%, transparent 10%),
@@ -49,11 +49,11 @@
   mask-image: radial-gradient(ellipse 29% 56% at 108% 84%, black 0%, transparent 99%), radial-gradient(ellipse 31% 29% at 89% -7%, black 0%, transparent 99%);
   filter: blur(3px);
 }
-.visit-book img { width: 15cqw; height: auto; display: block; margin: 0 0 4cqw; }
+.visit-book img { width: 15cqw; height: auto; display: block; margin: 0 0 3.65cqw; }
 .visit-book-title { display: block; font: bold 4.75cqw/1.05 Georgia, serif; letter-spacing: -.045em; }
 .visit-book-sub { display: block; margin: .4cqw 0 2.7cqw; font-size: 1.95cqw; line-height: 1.35; color: #454639; }
 .visit-book dl { margin: 0; }
-.visit-book dl div { border-top: 1px solid #989386; padding: 1.6cqw 0 1.75cqw; }
+.visit-book dl div { border-top: 1px solid #989386; padding: 1.25cqw 0 1.35cqw; }
 .visit-book dt { font-weight: 650; font-size: 2.65cqw; line-height: 1.25; letter-spacing: -.025em; }
 .visit-book dd { margin: .3cqw 0 0; font-size: 2.12cqw; line-height: 1.3; }
 .visit-book:focus-visible, .visit-read:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
@@ -68,7 +68,7 @@
   .visit-read { font-size: 1rem; }
   .visit-book {
     position: relative; left: auto; top: auto; width: 81%; min-height: 0; margin: 14px 0 -12px 14%;
-    padding: 6cqw 5cqw 12cqw 10cqw; transform: rotate(3deg) skewX(-3.5deg);
+    padding: 6cqw 5cqw max(14cqw, 54px) 10cqw; transform: perspective(310cqw) rotateZ(3deg) rotateY(-12deg) rotateX(13deg);
   }
   .visit-book img { width: 24cqw; margin-bottom: 5cqw; }
   .visit-book-title { font-size: clamp(1.66rem, 7.7cqw, 2.25rem); }
