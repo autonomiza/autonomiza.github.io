@@ -68,3 +68,19 @@
   .visit-book dt { font-size: max(.95rem, 5.39cqw); }
   .visit-book { transform: perspective(630cqw) rotateZ(3deg) rotateY(-12deg) rotateX(13deg); }
 }
+
+@media (min-width: 701px) {
+  .visit-scene {
+    grid-template-columns: minmax(0, .68fr) minmax(0, 1.32fr);
+    column-gap: clamp(20px, 4vw, 60px);
+  }
+  .visit-copy { width: 41cqw; }
+  .visit-book-stage {
+    /* Keep the same flow height so the copy stays in place. */
+    --previous-gap: clamp(32px, calc(120px - 8cqw), 78px);
+    width: min(342px, calc((59cqw - var(--previous-gap)) * .78));
+    justify-self: center;
+    /* Center the projected cover, including the spine that leans left. */
+    transform: translateX(14.68%) scale(1.115);
+  }
+}
