@@ -222,16 +222,25 @@ THE SOFTWARE.
   content: "\2212" / "";
   transform: none;
 }
+/* El dibujo ocupa x=6–814 e y=161–441 en el PNG de 875 × 565.
+   Mostramos un área de 820 × 298 desde (0, 152), con toda la sombra. */
+.faq-portada::after {
+  content: "";
+  display: block;
+  width: 100%;
+  max-width: 540px;
+  margin: 24px auto 0;
+  aspect-ratio: 820 / 298;
+  background: url("ilustracion-marfil.png") left 56.93% / 106.7073% auto no-repeat;
+}
 @media (min-width: 900px) {
   .faq-portada {
     display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     gap: clamp(24px, 4vw, 64px);
     align-items: start;
   }
   .faq-portada::after {
-    content: "";
-    aspect-ratio: 875 / 565;
-    background: url("ilustracion-marfil.png") center / contain no-repeat;
+    margin: clamp(25px, 3vw, 45px) 0 0;
   }
 }
