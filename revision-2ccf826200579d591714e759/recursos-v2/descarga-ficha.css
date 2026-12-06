@@ -1,1 +1,29 @@
-.quote .sheet-download{appearance:none;padding:6px 0;margin:0 0 8px;border:0;background:transparent;color:var(--teal);font:inherit;font-size:.95rem;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}.sheet-download:focus-visible{outline:2px solid currentColor;outline-offset:3px}.sheet-error:empty{display:none}
+.quote .sheet-download {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 6px;
+  width: fit-content;
+  min-height: 32px;
+  padding: 4px 10px;
+  margin: 0 0 8px;
+  border: 1px solid #9db8aa;
+  border-radius: 6px;
+  background: #fff;
+  color: #234e44;
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.sheet-error:empty { display: none; }
+.quote .sheet-download[hidden] { display: none; }
+.sheet-download:hover { border-color: currentColor; }
+.sheet-download:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.sheet-download svg { flex: none; }
+.sheet-download-layout { display: grid; grid-template-columns: minmax(0, 1fr); }
+.sheet-download-layout > p:first-child { display: contents; }
+.sheet-download-layout .sheet-download { grid-row: 2; margin-top: 6px; }
+.sheet-download-layout .sheet-error { grid-row: 3; }
