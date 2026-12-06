@@ -1,7 +1,7 @@
 {
   "name": "Mejora de procesos",
   "slug": "mejorar",
-  "description": "Visitamos tu empresa para ver dónde se atascan pedidos, tarifas o presupuestos. En una semana recibes por escrito qué cambiaríamos y cuánto costaría.",
+  "description": "Visitamos tu empresa y en una semana recibes un documento con los cambios y el plazo. Estudiamos el presupuesto de la mejora a medida y te lo damos por escrito.",
   "intro": [
     "Entramos en tu empresa, vemos dónde se atasca el trabajo y lo ordenamos. Para empezar, te pedimos que nos enseñes cómo resolviste la tarea la última vez."
   ],
@@ -12,7 +12,7 @@
     "tax": "+ IVA",
     "features": [
       "Una visita a tu empresa de unas dos horas para ver cómo trabajas con tus documentos y tu programa.",
-      "Un documento corto con los cambios que proponemos y cuánto costaría llevarlos a la práctica.",
+      "Un documento corto donde explicamos qué cambiaríamos y cuánto tardaríamos en hacerlo. Estudiamos el presupuesto de la mejora a medida y te lo damos por escrito.",
       "Nuestra valoración de dónde la IA te ahorraría trabajo y dónde no hace falta."
     ],
     "terms": [

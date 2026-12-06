@@ -7,7 +7,7 @@
     "Presupuestos ajustados a lo que pide cada cliente. El cliente pide precio por WhatsApp, el sistema lo prepara con tu tarifa y lo deja para que una persona lo revise. Cuando lo apruebas, el cliente recibe el PDF por WhatsApp."
   ],
   "price": {
-    "review": "150 € + IVA, que se descuenta si contratas la mejora. Vamos al almacén, vemos cómo preparáis hoy los presupuestos y en una semana te damos por escrito qué cambiaríamos, el plazo y cuánto costaría. La primera conversación por teléfono es gratis.",
+    "review": "150 € + IVA, que se descuenta si contratas la mejora. Vamos al almacén, vemos cómo preparáis hoy los presupuestos y en una semana te entregamos un documento con los cambios propuestos y el plazo para ponerlos en marcha. Estudiamos el presupuesto de la mejora a medida y te lo damos por escrito. La primera conversación por teléfono es gratis.",
     "maintenance": "cuota mensual sin permanencia; el importe va en el presupuesto."
   },
   "existing": {
