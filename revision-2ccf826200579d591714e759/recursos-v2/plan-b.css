@@ -1,9 +1,10 @@
 
 .plan-b {
-  margin-top: clamp(24px, 3vw, 42px); padding: clamp(16px, 2.2vw, 28px);
-  background: #075b53; color: #fffaf1; border-radius: 20px 20px 20px 5px;
+  margin-top: clamp(24px, 3vw, 42px); padding: calc(clamp(16px, 2.2vw, 28px) - 1px);
+  background: linear-gradient(140deg, #e1f4ec, #eff6ed); color: var(--ink);
+  border: 1px solid #bed8cc; border-radius: 26px 26px 26px 5px;
 }
-.plan-b h3 { margin: 0; font-size: clamp(1.65rem, 3vw, 2.45rem); }
+.plan-b h3 { color: var(--teal); margin: 0; font-size: clamp(1.65rem, 3vw, 2.45rem); }
 .plan-b fieldset {
   position: relative; display: grid; min-width: 0; margin: 0; padding: 0; border: 0;
   grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
@@ -14,8 +15,8 @@
 .plan-b .pb-agreement { grid-area: agreement; margin: 0; line-height: 1.4; max-width: 42ch; }
 .pb-card {
   grid-area: card; align-self: stretch; display: grid; min-width: 0;
-  padding: 4px clamp(12px, 1.6vw, 20px); border-radius: 12px;
-  background: var(--paper); color: var(--ink);
+  padding: 3px calc(clamp(12px, 1.6vw, 20px) - 1px); border-radius: 12px;
+  background: #fff; color: var(--ink); border: 1px solid #bed8cc;
 }
 .pb-card ul {
   grid-area: 1 / 1; visibility: hidden; list-style: none; margin: 0; padding: 0;
@@ -53,7 +54,7 @@
 }
 .plan-b .pb-switch {
   display: inline-flex; align-items: stretch; justify-self: start;
-  max-width: 100%; padding: 3px; border: 1px solid #85b4a8; border-radius: 28px;
+  max-width: 100%; padding: 3px; background: var(--paper); border: 1px solid #bed8cc; border-radius: 28px;
 }
 .pb-switch label {
   display: flex; align-items: center; justify-content: center; gap: 6px;
@@ -62,11 +63,11 @@
 }
 #pb-normal:checked ~ .pb-controls .pb-switch [for="pb-normal"],
 #pb-incidencia:checked ~ .pb-controls .pb-switch [for="pb-incidencia"] {
-  color: #123d36; background: var(--paper); box-shadow: inset 0 0 0 1px currentColor;
+  color: #fff; background: var(--teal);
 }
 #pb-normal:focus-visible ~ .pb-controls .pb-switch [for="pb-normal"],
 #pb-incidencia:focus-visible ~ .pb-controls .pb-switch [for="pb-incidencia"] {
-  outline: 3px solid var(--accent); outline-offset: 3px;
+  outline: 3px solid var(--teal); outline-offset: 3px;
 }
 .pb-switch label::before {
   visibility: hidden;
