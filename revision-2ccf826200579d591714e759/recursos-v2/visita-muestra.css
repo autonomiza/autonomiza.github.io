@@ -1,11 +1,9 @@
 .visit-delivery {
-  grid-template-columns: minmax(0, .95fr) minmax(0, 1fr);
-  align-items: center;
-  padding-block: clamp(42px, 6vw, 82px);
+  align-items: start;
+  border-top: 1px solid var(--line);
+  margin-top: clamp(24px, 3vw, 40px);
   scroll-margin-top: 6rem;
 }
-.visit-copy { max-width: 32rem; }
-.visit-copy p { margin: .85em 0; }
 .visit-read {
   display: inline-block;
   padding-block: .3em;
@@ -15,18 +13,19 @@
 }
 .visit-copy small {
   display: block;
-  max-width: 40ch;
+  max-width: 60ch;
   margin-top: .65rem;
   color: #48605a;
-  font-size: .88rem;
+  font-size: inherit;
   line-height: 1.5;
 }
 .visit-dossier {
   position: relative;
   display: block;
-  justify-self: center;
+  margin-block: 1.15rem;
   box-sizing: border-box;
-  width: min(91%, 27rem);
+  width: min(95%, 27rem);
+  zoom: .9;
   padding: clamp(22px, 2.5vw, 38px) clamp(20px, 2.6vw, 40px) clamp(24px, 3vw, 44px) clamp(35px, 4vw, 58px);
   border: 1px solid #d5cebb;
   border-radius: 3px 5px 5px 3px;
@@ -37,7 +36,7 @@
     repeating-linear-gradient(93deg, transparent 0 3px, #846e4905 3px 4px),
     linear-gradient(110deg, #f3eddf, #fffcf4 54%, #f9f3e7);
   box-shadow: 0 9px 18px -8px #48422f4a;
-  transform: rotate(2deg);
+  transform: rotate(.8deg);
 }
 .visit-dossier::before {
   content: "";
@@ -65,7 +64,6 @@
 .visit-contents dt { color: #24574e; font-weight: 650; font-size: .95rem; line-height: 1.35; }
 .visit-contents dd { margin: .1rem 0 0; font-size: .9rem; line-height: 1.35; }
 @media (max-width: 700px) {
-  .visit-delivery { grid-template-columns: minmax(0, 1fr); gap: 30px; }
-  .visit-dossier { width: min(96%, 27rem); transform: rotate(.6deg); }
+  .visit-dossier { transform: rotate(.25deg); }
 }
 
