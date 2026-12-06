@@ -3,17 +3,17 @@
   display: inline-flex;
   align-items: center;
   justify-self: start;
-  gap: 6px;
+  gap: 8px;
   width: fit-content;
-  min-height: 32px;
-  padding: 4px 10px;
+  min-height: 40px;
+  padding: 6px 13px;
   margin: 0 0 8px;
   border: 1px solid #9db8aa;
   border-radius: 6px;
   background: #fff;
   color: #234e44;
   font: inherit;
-  font-size: .85rem;
+  font-size: .9375rem;
   font-weight: 600;
   line-height: 1.2;
   cursor: pointer;
@@ -22,8 +22,9 @@
 .quote .sheet-download[hidden] { display: none; }
 .sheet-download:hover { border-color: currentColor; }
 .sheet-download:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-.sheet-download svg { flex: none; }
+.sheet-download svg { flex: none; width: 24px; height: 25px; }
+.price-side .amount:has(+ .sheet-download) { margin-bottom: 24px; }
 .sheet-download-layout { display: grid; grid-template-columns: minmax(0, 1fr); }
 .sheet-download-layout > p:first-child { display: contents; }
-.sheet-download-layout .sheet-download { grid-row: 2; margin-top: 6px; }
+.sheet-download-layout .sheet-download { grid-row: 2; margin-top: 24px; }
 .sheet-download-layout .sheet-error { grid-row: 3; }
