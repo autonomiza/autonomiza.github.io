@@ -24,11 +24,15 @@
 #pb-normal:checked ~ .pb-card .pb-running, #pb-incidencia:checked ~ .pb-card .pb-incident { visibility: visible; }
 .pb-card li { position: relative; align-content: center; padding: 9px 0 9px 18px; line-height: 1.35; }
 .pb-card li + li { border-top: 1px solid var(--line); }
-.pb-card li::before {
+.pb-running li::before {
   content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
   width: 9px; height: 9px; border-radius: 50%; background: #368b59;
 }
-.pb-incident li::before { background: #d09427; }
+.pb-incident li::before {
+  content: ""; display: inline-block; vertical-align: middle;
+  width: 9px; height: 9px; margin-left: -18px; margin-right: 9px;
+  border-radius: 50%; background: #d09427;
+}
 .pb-incident strong::after { content: ": "; }
 @media (max-width: 760px) {
   .plan-b fieldset { grid-template-columns: minmax(0, 1fr); grid-template-areas: "controls" "card" "agreement"; grid-template-rows: auto; }
@@ -56,11 +60,12 @@
 #pb-incidencia:focus-visible ~ .pb-controls .pb-switch [for="pb-incidencia"] {
   outline: 3px solid var(--accent); outline-offset: 3px;
 }
-.pb-switch [for="pb-incidencia"]::before {
+.pb-switch label::before {
   visibility: hidden;
   content: ""; flex: 0 0 10px; height: 10px; background: #e8a421;
   border: 1px solid #976109; border-radius: 50%;
 }
+.pb-switch [for="pb-normal"]::before { background: #57bf78; border-color: #347d50; }
 @media (forced-colors: active) {
   .pb-switch label { border: 1px solid transparent; }
   #pb-normal:checked ~ .pb-controls .pb-switch [for="pb-normal"],
@@ -84,6 +89,7 @@
 #pb-incidencia:checked ~ .pb-controls .pb-lamp {
   --lens: #f6be4d; --rim: #ba7d22; --glow: rgb(246 190 77 / .24);
 }
+#pb-normal:checked ~ .pb-controls [for="pb-normal"]::before,
 #pb-incidencia:checked ~ .pb-controls .pb-alert,
 #pb-incidencia:checked ~ .pb-controls [for="pb-incidencia"]::before { visibility: visible; }
 #pb-incidencia:checked ~ .pb-controls .pb-healthy { visibility: hidden; }
