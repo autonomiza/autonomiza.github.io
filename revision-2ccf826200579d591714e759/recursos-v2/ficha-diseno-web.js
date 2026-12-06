@@ -29,7 +29,7 @@ function collectSheet() {
       ['Qué no incluye', [read(quote.querySelector('.outside'))]]
     ],
     logo: document.querySelector('header .brand img'),
-    website: document.querySelector('.real a').href,
+    website: new URL('/', window.location.href).href,
     email: document.querySelector('footer a[href^="mailto:"]').href.slice(7)
   };
 }
