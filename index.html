@@ -30,16 +30,17 @@
 </style><script>
 // Conserva enlaces compartidos desde la portada anterior.
 const previousSections = {
+  "#ac-dialog": "/contacto/#contact-form",
   "#contacto": "/contacto/#contact-form",
   "#metodo": "/como-trabajo/",
   "#ivan": "/mi-historia/",
   "#ejemplos": "/demos/",
-  "#demo-web": "/servicios/diseno-web/",
+  "#demo-web": "/servicios/citas/",
   "#demo-work": "/servicios/facturas-de-proveedor/",
   "#demo-reply": "/servicios/atencion-fuera-de-horario/",
-  "#automatizar": "/servicios/automatizar/",
+  "#automatizar": "/servicios/facturas-de-proveedor/",
   "#responder": "/servicios/atencion-fuera-de-horario/",
-  "#conectar": "/servicios/diseno-web/"
+  "#conectar": "/servicios/citas/"
 };
 if (Object.hasOwn(previousSections, location.hash)) {
   const destination = new URL(previousSections[location.hash], location.origin);
