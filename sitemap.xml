@@ -1,7 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://autonomiza.es/aviso-legal</loc></url>
+  <url><loc>https://autonomiza.es/como-trabajo/</loc></url>
+  <url><loc>https://autonomiza.es/contacto/</loc></url>
+  <url><loc>https://autonomiza.es/demos/</loc></url>
   <url><loc>https://autonomiza.es/</loc></url>
-  <url><loc>https://autonomiza.es/automatizacion-citas/</loc></url>
-  <url><loc>https://autonomiza.es/automatizacion-facturas/</loc></url>
-  <url><loc>https://autonomiza.es/respuesta-inmediata/</loc></url>
+  <url><loc>https://autonomiza.es/mi-historia/</loc></url>
+  <url><loc>https://autonomiza.es/miranda-de-ebro/</loc></url>
+  <url><loc>https://autonomiza.es/politica-de-privacidad</loc></url>
+  <url><loc>https://autonomiza.es/servicios/atencion-fuera-de-horario/</loc></url>
+  <url><loc>https://autonomiza.es/servicios/automatizar/</loc></url>
+  <url><loc>https://autonomiza.es/servicios/citas/</loc></url>
+  <url><loc>https://autonomiza.es/servicios/diseno-web/</loc></url>
+  <url><loc>https://autonomiza.es/servicios/facturas-de-proveedor/</loc></url>
+  <url><loc>https://autonomiza.es/servicios/</loc></url>
+  <url><loc>https://autonomiza.es/servicios/mejorar/</loc></url>
+  <url><loc>https://autonomiza.es/servicios/mejorar/pedidos/</loc></url>
+  <url><loc>https://autonomiza.es/servicios/mejorar/presupuestos/</loc></url>
 </urlset>

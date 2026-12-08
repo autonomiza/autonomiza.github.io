@@ -1,0 +1,76 @@
+.demo-grid {
+ display: grid;
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ gap: clamp(24px, 5vw, 64px);
+ margin-top: clamp(24px, 4vw, 48px);
+}
+.demo-card {
+ display: flex;
+ flex-direction: column;
+ align-items: flex-start;
+ padding-block: 20px;
+ border-top: 2px solid #78b9a7;
+}
+.demo-card h2 { font-size: clamp(1.45rem, 2.4vw, 2rem); }
+.demo-card p { margin: 12px 0 20px; max-width: 46ch; }
+.demo-card :is(.demo-thumb,.demo-sample) { width: min(100%, 320px); margin-top: auto; }
+.demo-card .arrow { margin-top: 14px; }
+@media (max-width: 700px) {
+ .demo-grid { grid-template-columns: 1fr; gap: 12px; }
+ .demo-card :is(.demo-thumb,.demo-sample) { width: min(100%, 255px); }
+}
+
+.demo-index .demo-card {
+  padding: clamp(16px,2.4vw,30px);
+  border: 1px solid #d5dacd;
+  border-radius: 18px;
+  background: #fffcf6;
+  container: demo-card / inline-size;
+  scroll-margin-block-start: 6rem;
+}
+.demo-card:target { border-color: #589489; }
+.demo-index .demo-card .demo-thumb { width: 100%; margin-top: 14px; }
+.demo-index .demo-card .demo-thumb img { aspect-ratio: 16 / 9; object-fit: contain; }
+.demo-grid { gap: clamp(16px,3vw,34px); }
+.demo-actions { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: auto; }
+.demo-actions .arrow { background:var(--teal);color:white;border-radius:12px;padding:9px 14px;margin:0;text-decoration:none;font-size:.95rem; }
+.demo-share, .share-close, .share-option { font: inherit; cursor: pointer; }
+.demo-share:not([hidden]) { display:inline-flex;align-items:center;gap:8px;min-height:44px;background:transparent;color:var(--teal);border:0;padding:4px 0;font-weight:650;font-size:.94rem; }
+.demo-share svg,.share-option svg { flex:none; }
+.demo-share-sheet { box-sizing:border-box; width:min(440px,calc(100% - 32px)); max-height:90dvh; padding:24px; border:1px solid #c0d0c6; border-radius:20px; color:var(--ink); background:var(--paper,#faf6ef); margin:auto; }
+.demo-share-sheet::backdrop { background:rgb(17 39 34 / 42%); }
+.share-heading { display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px; }
+.share-heading h2 { font-size:clamp(1.35rem,4vw,1.8rem); margin:0; }
+.share-close { border:0;background:transparent;color:var(--teal);width:44px;height:44px;flex:none;font-size:2rem;line-height:1; }
+.share-option { box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;margin:7px 0 0;padding:12px 15px;border:0;border-radius:10px;background:#e4f2e9;font-weight:650;color:var(--ink);text-decoration:none;text-align:left;min-height:51px; }
+.share-wa { display:grid;place-items:center;background:#13834e;border-radius:7px;padding:3px; }
+.share-option > span:last-child { margin-left:auto;color:var(--teal);font-size:1.45rem; }
+.share-feedback { margin:8px 0 0; font-size:.93rem; }
+.share-feedback:empty { margin:0; }
+.share-manual { box-sizing:border-box;width:100%;margin-top:5px;font:inherit; }
+.demo-share-sheet :focus-visible,.demo-share:focus-visible { outline:3px solid var(--teal);outline-offset:3px; }
+html:has(.demo-share-sheet[open]) { overflow:hidden; }
+@media(max-width:700px) {
+  .demo-share-sheet { position:fixed;inset:auto 0 0;width:100%;max-width:none;margin:0;padding:16px 18px max(18px,env(safe-area-inset-bottom));border-radius:20px 20px 0 0; }
+  .demo-share-sheet::before { content:"";display:block;width:40px;height:4px;border-radius:3px;background:#c1cbc4;margin:0 auto 10px; }
+}
+
+@media (max-width: 900px) {
+  .demo-actions { column-gap: 8px; }
+  .demo-actions .arrow { padding-inline: 9px; }
+  .demo-actions .demo-share { gap: 5px; }
+}
+@container demo-card (max-width: 335px) {
+  .demo-actions { gap: 5px; }
+  .demo-actions .arrow { padding-inline: 7px; }
+  .demo-actions .arrow, .demo-actions .demo-share { font-size: .875rem; white-space: nowrap; }
+  .demo-actions .demo-share { gap: 4px; }
+  .demo-actions .demo-share svg { width: 18px; height: 18px; }
+}
+@container demo-card (max-width: 284px) {
+  .demo-actions .arrow { padding-inline: 5px; }
+  .demo-actions .arrow, .demo-actions .demo-share { font-size: .8125rem; }
+}
+@media (max-width: 340px) {
+  .demo-index .demo-card { padding-inline: 12px; }
+}
