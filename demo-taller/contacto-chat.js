@@ -3,7 +3,7 @@
   if (!location.pathname.startsWith('/demo-taller/') || document.getElementById('autonomiza-contact')) return;
   const ENDPOINT = 'https://n8n.autonomiza.es/webhook/taller-demo-zne62txkwvzf';
   const RESERVE = 'https://n8n.autonomiza.es/webhook/taller-demo-reservar-exkqf9y3ktud';
-  const EXIT = '/respuesta-inmediata/';
+  const EXIT = '/contacto/';
   const PRIVACY = '/demo-taller/privacidad/#chat-web';
   const LIVE = ['https://autonomiza.es', 'https://www.autonomiza.es'].includes(location.origin);
   const LOCAL = location.origin==='http://127.0.0.1:8786';
