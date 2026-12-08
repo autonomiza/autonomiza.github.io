@@ -1,9 +1,0 @@
-.legal-document { max-width: 860px; }
-.legal-document > p { margin: 12px 0 32px; color: var(--muted); }
-.legal-document section { border-top: 1px solid var(--line); padding-block: clamp(20px, 3vw, 36px); }
-.legal-document h2 { font-size: clamp(1.35rem, 2.5vw, 1.85rem); }
-.legal-document p, .legal-document li { max-width: 72ch; overflow-wrap: anywhere; }
-.legal-document section > :last-child { margin-bottom: 0; }
-.legal-document li + li { margin-top: .35em; }
-.legal-document ul { padding-inline-start: 1.3em; }
-.legal-document .lb { font-weight: 650; }

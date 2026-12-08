@@ -1,5 +1,0 @@
-# Al preparar la web 2.0 para publicar, exportar esta carpeta con git archive.
-# Los prototipos se conservan en revisión, pero se excluyen del paquete de publicación.
-/en-servicio export-ignore
-/propuesta-editorial export-ignore
-/servicios/modernizar export-ignore
