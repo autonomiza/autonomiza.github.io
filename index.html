@@ -114,8 +114,12 @@ if (Object.hasOwn(previousSections, location.hash)) {
   const player = dialog.querySelector('video');
   openButton.addEventListener('click', () => {
     dialog.showModal();
-    player.preload = 'metadata';
+    player.poster = '/recursos-v2/autonomiza-30s-portada.webp';
+    player.muted = false;
     player.src = '/recursos-v2/autonomiza-30s-v2.mp4';
+    player.play().catch(() => {
+      if (dialog.open) player.focus();
+    });
   });
   dialog.querySelector('button').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {
