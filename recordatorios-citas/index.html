@@ -41,6 +41,12 @@ function aplicarGoogle() {
   etiqueta.async = true;
   etiqueta.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-K8BB3VNH';
   document.head.append(etiqueta);
+  gtag('js', new Date());
+  gtag('config','AW-18628899708',{allow_enhanced_conversions:false,allow_ad_personalization_signals:false});
+  const ads = document.createElement('script');
+  ads.async = true;
+  ads.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18628899708';
+  document.head.append(ads);
 }
 if (permiso === 'si') aplicarGoogle();
 else if (permiso !== 'no') aviso.showModal();
@@ -52,8 +58,14 @@ aviso.addEventListener('click', e => {
   aplicarGoogle();
   aviso.close();
 });
+const conversionesAds = {
+  citas_whatsapp: 'AW-18628899708/ihUQCJK2iModEPzm-bJF',
+  citas_llamar: 'AW-18628899708/ZYt4CN63icodEPzm-bJF',
+  citas_formulario_enviado: 'AW-18628899708/nwBNCJO3icodEPzm-bJF'
+};
 function medirAnuncio(evento, posicion) {
-  if (permiso === 'si') dataLayer.push({event:evento, posicion:posicion});
+  if (permiso !== 'si') return;
+  gtag('event','conversion',{send_to:conversionesAds[evento],posicion:posicion,value:0,currency:'EUR'});
 }
 document.addEventListener('click', e => {
   const enlace = e.target.closest('a[data-umami-event]');
