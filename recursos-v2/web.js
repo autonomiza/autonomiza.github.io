@@ -17,18 +17,86 @@ if (publicWebsite && publicBundle && !/^\/revision(?:[-/]|$)/i.test(location.pat
 const form=document.querySelector('#contact-form');
 if(form){
  const opened=Date.now(); let sending=false;
+ // Respeta la validación del navegador y la de la pestaña «Conectar mi web».
+ const fields = Array.from(form.querySelectorAll('[required]'));
+ const feedback = new Map();
+ const prompts = {
+  tarea:'Cuéntanos qué te gustaría resolver.', sitio:'Escribe la dirección de tu web.',
+  mejora:'Cuéntanos qué quieres conectar.', nombre:'Escribe tu nombre.',
+  correo:'Escribe tu correo de respuesta.', negocio:'Elige el tipo de negocio.',
+  acepta:'Acepta la política de privacidad para enviar tu consulta.'
+ };
+ function review(field) {
+  if (!field.willValidate) return;
+  const validity = field.validity;
+  let message = '';
+  if (validity.customError) message = field.validationMessage;
+  else if (validity.valueMissing) message = prompts[field.name];
+  else if (validity.typeMismatch) message = 'Revisa el correo. Por ejemplo, nombre@empresa.es.';
+  else if (field.minLength > 0 && field.value.trim().length < field.minLength)
+   message = 'Escribe al menos ' + field.minLength + ' caracteres.';
+  else if (!validity.valid) message = field.validationMessage;
+  let hint = feedback.get(field);
+  if (!hint && message) {
+   hint = document.createElement('span');
+   hint.className = 'az-hint';
+   hint.id = 'aviso-' + field.name;
+   hint.setAttribute('aria-hidden','true');
+   if (field.type === 'checkbox') field.closest('label').after(hint);
+   else field.after(hint);
+   feedback.set(field,hint);
+  }
+  if (hint && hint.textContent !== message) hint.textContent = message;
+  if (message) {
+   field.setAttribute('aria-invalid','true');
+   field.setAttribute('aria-describedby',hint.id);
+   delete field.dataset.field;
+  } else {
+   field.removeAttribute('aria-invalid');
+   field.removeAttribute('aria-describedby');
+   field.dataset.field = 'valid';
+  }
+ }
+ for (const field of fields) {
+  field.addEventListener('blur',()=>review(field));
+  field.addEventListener('invalid',()=>review(field));
+ }
+ function refresh(event) {
+  const field = event.target;
+  if (fields.includes(field) && (field.hasAttribute('aria-invalid') || field.dataset.field || event.type === 'change')) review(field);
+  if (field.name === 'origen' || field.name === 'sitio') {
+   const other = form.elements.mejora;
+   if (other.hasAttribute('aria-invalid') || other.dataset.field) review(other);
+  }
+  if (!sending && notice.dataset.state) { notice.textContent='';delete notice.dataset.state; }
+ }
+ form.addEventListener('input',refresh);
+ form.addEventListener('change',refresh);
+ form.addEventListener('reset',()=>{
+  for (const field of fields) {
+   field.removeAttribute('aria-invalid');
+   field.removeAttribute('aria-describedby');
+   delete field.dataset.field;
+   if (feedback.has(field)) feedback.get(field).textContent='';
+  }
+ });
+ const notice = form.querySelector('p[role=status]');
+ function notifyContact(state,text) {
+  notice.dataset.state=state;
+  notice.textContent=text;
+ }
  form.addEventListener('submit',async e=>{
   e.preventDefault(); if(sending||!form.reportValidity())return;
-  const data=new FormData(form), status=form.querySelector('[role=status]'),button=form.querySelector('button');
-  const elapsed=Date.now()-opened;if(elapsed<2500){status.textContent='Espera un momento antes de enviar.';return;}
+  const data=new FormData(form), button=form.querySelector('button[type=submit]');
+  const elapsed=Date.now()-opened;if(elapsed<2500){notifyContact('error','Espera un momento antes de enviar.');return;}
   const body={nombre:data.get('nombre').trim(),correo:data.get('correo').trim(),negocio:data.get('negocio'),canal:'correo',tarea:data.get('tarea').trim()+(data.get('origen')?'\nCómo nos has conocido: '+data.get('origen'):''),acepta:true,pagina:location.origin+location.pathname,empresa_web:data.get('empresa_web')||'',t:elapsed};
-  if(body.nombre.length<2||data.get('tarea').trim().length<3){status.textContent='Revisa el nombre y la consulta.';return;}
+  if(body.nombre.length<2||data.get('tarea').trim().length<3){notifyContact('error','Revisa el nombre y la consulta.');return;}
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);
-  sending=true;button.disabled=true;status.textContent='Enviando…';
+  sending=true;button.disabled=true;notifyContact('sending','Enviando…');
   try{const response=await fetch('https://n8n.autonomiza.es/webhook/contacto-web-5r5ypdyed6rx',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:controller.signal});
    if(!response.ok)throw Error('delivery');const result=await response.json();if(result.ok!==true||typeof result.mensaje!=='string'||!result.mensaje.trim())throw Error('confirmation');
-   status.textContent='Consulta recibida. Iván te responderá por correo en menos de 24 horas laborables.';form.reset();
-  }catch{status.textContent='No hemos podido confirmar el envío. Conservamos el texto aquí. Puedes escribir a hola@autonomiza.es o usar WhatsApp.';}
+   notifyContact('sent','Consulta recibida. Iván te responderá por correo en menos de 24 horas laborables.');form.reset();
+  }catch{notifyContact('error','No hemos podido confirmar el envío. Conservamos el texto aquí. Puedes escribir a hola@autonomiza.es o usar WhatsApp.');}
   finally{clearTimeout(timeout);button.disabled=false;sending=false;}
  });
  form.querySelector('button[type="submit"]').disabled=false;
@@ -65,6 +133,7 @@ if (menuToggle) {
  }
  menuToggle.hidden = false;
  menuToggle.addEventListener('click', () => {
+  menuToggle.classList.add('nav-used');
   if (menuToggle.getAttribute('aria-expanded') === 'true') closeNavigation();
   else menuToggle.setAttribute('aria-expanded', 'true');
  });
@@ -209,4 +278,70 @@ if (menuToggle) {
   window.addEventListener('pagehide',()=>{if(dialog.open) finish()});
  };
  document.querySelectorAll('.demo-thumb,.intro-film').forEach(wire);
+})();
+
+// El contenido está visible incluso si falla la animación o se llega desde un enlace directo.
+(() => {
+ const motion = matchMedia('(prefers-reduced-motion: reduce)');
+ if (motion.matches || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
+ const pending = new Set();
+ const active = new Set();
+ function reveal(el, photo) {
+  if (motion.matches || el.matches(':focus-within,:target') || el.querySelector(':target')) return;
+  const effect = el.animate(photo ?
+   [{opacity:.62,transform:'translateY(4px)'},{opacity:1,transform:'none'}] :
+   [{opacity:.68,transform:'translateY(9px)'},{opacity:1,transform:'none'}],
+   {duration:photo ? 480 : 350,easing:'cubic-bezier(.2,.7,.25,1)'});
+  active.add(effect);
+  effect.onfinish = effect.oncancel = () => active.delete(effect);
+ }
+ const observer = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+   if (!entry.isIntersecting) continue;
+   const el = entry.target;
+   observer.unobserve(el);
+   pending.delete(el);
+   if (entry.boundingClientRect.top < 0 || motion.matches) continue;
+   const photo = el.matches('img');
+   if (!photo && entry.boundingClientRect.top < innerHeight * .42) continue;
+   if (photo && !el.complete) el.addEventListener('load',()=>reveal(el,true),{once:true});
+   else reveal(el,photo);
+  }
+  if (!pending.size) observer.disconnect();
+ },{rootMargin:'0px 0px -3% 0px'});
+ const targets = document.querySelectorAll([
+  '.start-cases','.founder-copy','.founder-area','main .block.ruled:not(.founder):not(.start-cases)',
+  '.service-page > .quote','.service-page > .service-section:not(#recorrido)',
+  '.demo-index .demo-card','.method-page > .block:not(.ruled):not(:first-child)',
+  '.founder-photo','.story-photo img','.contact-person .portrait'
+ ].join(','));
+ for (const el of targets) {pending.add(el);observer.observe(el)}
+ motion.addEventListener('change',()=>{
+  if (!motion.matches) return;
+  observer.disconnect();
+  pending.clear();
+  active.forEach(effect=>effect.cancel());
+ });
+})();
+
+// Conserva el comportamiento nativo de details en navegadores sin interpolación de altura.
+(() => {
+ if (CSS.supports('interpolate-size:allow-keywords') && CSS.supports('selector(details::details-content)')) return;
+ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+ if (!Element.prototype.animate) return;
+ for (const box of document.querySelectorAll('.faq details')) {
+  const title = box.querySelector('summary');
+  let anim = null, opening = false;
+  title.addEventListener('click',event=>{
+   if (reduced.matches || event.defaultPrevented) return;
+   event.preventDefault();
+   const start = box.getBoundingClientRect().height;
+   opening = anim ? !opening : !box.open;
+   if (anim) anim.cancel();
+   box.open = true;
+   const end = opening ? box.offsetHeight : title.offsetHeight + box.offsetHeight - box.clientHeight;
+   anim = box.animate([{height:start+'px',overflow:'hidden'},{height:end+'px',overflow:'hidden'}],{duration:220,easing:'ease-out'});
+   anim.onfinish = () => { box.open = opening;anim = null; };
+  });
+ }
 })();

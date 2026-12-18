@@ -112,17 +112,34 @@ async function makeSheet() {
 }
 
 button.hidden = false;
+const label = button.lastChild;
+const normalLabel = label.textContent;
+let restore;
 button.addEventListener('click', async () => {
   if (button.getAttribute('aria-busy') === 'true') return;
+  clearTimeout(restore);
+  button.removeAttribute('data-ready');
   button.setAttribute('aria-busy', 'true');
+  label.textContent = 'Preparando PDF…';
   status.textContent = '';
   try {
     await makeSheet();
+    button.setAttribute('data-ready', '');
+    label.textContent = 'Ficha lista';
+    status.classList.add('sheet-announcement');
+    status.textContent = 'Ficha PDF preparada.';
+    restore = setTimeout(() => {
+      button.removeAttribute('data-ready');
+      label.textContent = normalLabel;
+      status.textContent = '';
+      status.classList.remove('sheet-announcement');
+    }, 2400);
   } catch (error) {
+    label.textContent = normalLabel;
+    status.classList.remove('sheet-announcement');
     status.textContent = 'No se ha podido preparar la ficha. Vuelve a intentarlo.';
     console.error(error);
   } finally {
     button.removeAttribute('aria-busy');
   }
 });
-
