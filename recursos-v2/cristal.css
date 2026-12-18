@@ -1,0 +1,17 @@
+/* La ilustración original conserva su encuadre incluso sin JavaScript. */
+.faq-portada.con-cristal::after {display:none}
+.faq-portada .az-cristal {
+  appearance:none; position:relative; display:block; width:100%; max-width:540px;
+  aspect-ratio:820/298; margin:24px auto 0; padding:0; border:0;
+  color:inherit; background:transparent url("ilustracion-marfil.png") left 56.93% / 106.7073% auto no-repeat;
+  border-radius:12px; cursor:pointer; touch-action:manipulation; align-self:start;
+  -webkit-tap-highlight-color:transparent; scroll-margin-block:22vh;
+}
+.faq-portada .az-cristal canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+@media (min-width:900px) {
+  .faq-portada .az-cristal {margin:clamp(25px, 3vw, 45px) 0 0}
+}
+@media (prefers-reduced-motion:reduce), (forced-colors:active), print {
+  .faq-portada .az-cristal {display:none}
+  .faq-portada.con-cristal::after {display:block}
+}

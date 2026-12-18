@@ -35,7 +35,10 @@
     });
   });
   section.classList.add('case-picker');
-  select(wide.matches ? 2 : -1);
+  // El mismo estado controla la tarjeta abierta, el signo y aria-expanded.
+  const prior = history.state?.autonomizaRegreso1;
+  const restored = panels.findIndex(panel => panel.id === prior?.id);
+  select(restored >= 0 ? restored : wide.matches ? 2 : -1);
   wide.addEventListener('change', () => {
     if (wide.matches && panels.every(panel => panel.hidden)) select(2);
   });

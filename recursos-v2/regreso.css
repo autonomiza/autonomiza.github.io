@@ -1,0 +1,22 @@
+/* El contorno de regreso no modifica la caja ni desplaza los contenidos. */
+@media (prefers-reduced-motion: no-preference) {
+  .case-choice.az-regreso, .home .panel > a.az-regreso {
+    animation: az-volver 1.18s ease-out;
+  }
+  .home .panel > a.az-regreso {border-radius: 12px}
+  @keyframes az-volver {
+    0% { box-shadow: 0 0 0 0 #139a8a00; }
+    23% { box-shadow: 0 0 0 3px #139a8a80, 0 0 16px 3px #2ec4b636; }
+    100% { box-shadow: 0 0 0 7px #139a8a00, 0 0 24px 6px #2ec4b600; }
+  }
+}
+
+/* Tomar el último fotograma de cada animación, incluidos los retardos de
+   escritura, los destellos y las varias animaciones por icono. */
+.case-picker .case-result.az-resuelta.az-run *,
+.case-picker .case-result.az-resuelta.az-run *::after,
+.case-picker .case-result.az-resuelta.az-run *::before {
+  animation-duration:0s !important;
+  animation-delay:0s !important;
+  animation-play-state:running !important;
+}
