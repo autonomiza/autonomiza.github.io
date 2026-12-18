@@ -17,7 +17,7 @@ if (publicWebsite && publicBundle && !/^\/revision(?:[-/]|$)/i.test(location.pat
 const form=document.querySelector('#contact-form');
 if(form){
  const opened=Date.now(); let sending=false;
- // Respeta la validación del navegador y la de la pestaña «Conectar mi web».
+ // Mostramos los errores solo bajo los campos de la pestaña activa.
  const fields = Array.from(form.querySelectorAll('[required]'));
  const feedback = new Map();
  const prompts = {
@@ -35,7 +35,7 @@ if(form){
   else if (validity.typeMismatch) message = 'Revisa el correo. Por ejemplo, nombre@empresa.es.';
   else if (field.minLength > 0 && field.value.trim().length < field.minLength)
    message = 'Escribe al menos ' + field.minLength + ' caracteres.';
-  else if (!validity.valid) message = field.validationMessage;
+  else if (!validity.valid) message = 'Revisa este campo.';
   let hint = feedback.get(field);
   if (!hint && message) {
    hint = document.createElement('span');
@@ -56,10 +56,10 @@ if(form){
    field.removeAttribute('aria-describedby');
    field.dataset.field = 'valid';
   }
+  return Boolean(message);
  }
  for (const field of fields) {
   field.addEventListener('blur',()=>review(field));
-  field.addEventListener('invalid',()=>review(field));
  }
  function refresh(event) {
   const field = event.target;
@@ -86,7 +86,13 @@ if(form){
   notice.textContent=text;
  }
  form.addEventListener('submit',async e=>{
-  e.preventDefault(); if(sending||!form.reportValidity())return;
+  e.preventDefault();
+  if (sending) return;
+  const invalid = fields.filter(review);
+  if (invalid.length) {
+   invalid[0].focus();
+   return;
+  }
   const data=new FormData(form), button=form.querySelector('button[type=submit]');
   const elapsed=Date.now()-opened;if(elapsed<2500){notifyContact('error','Espera un momento antes de enviar.');return;}
   const body={nombre:data.get('nombre').trim(),correo:data.get('correo').trim(),negocio:data.get('negocio'),canal:'correo',tarea:data.get('tarea').trim()+(data.get('origen')?'\nCómo nos has conocido: '+data.get('origen'):''),acepta:true,pagina:location.origin+location.pathname,empresa_web:data.get('empresa_web')||'',t:elapsed};
