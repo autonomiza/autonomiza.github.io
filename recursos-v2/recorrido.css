@@ -1,0 +1,46 @@
+/* Recorrido de las demos */
+#recorrido {scroll-margin-top:clamp(16px,14svh,140px)}
+#recorrido .service-phases {
+  --axis:12px;--radius:17px;--mid:.745rem;
+  position:relative;isolation:isolate;
+}
+#recorrido .service-phases li {border-color:transparent}
+#recorrido .service-phases li:not(:last-child)::after {
+  content:"";position:absolute;left:40px;right:0;bottom:-1px;height:1px;background:var(--line);
+}
+#recorrido .service-phases li::before {
+  top:calc(var(--mid) - var(--radius));left:calc(var(--axis) - var(--radius));
+  width:calc(2 * var(--radius));height:calc(2 * var(--radius));box-sizing:border-box;
+  display:grid;place-items:center;line-height:1;font-size:.88rem;font-weight:650;
+  font-variant-numeric:tabular-nums;color:#416862;background:var(--paper);
+  border:1.5px solid #a6c7bc;border-radius:50%;box-shadow:0 0 0 3px var(--paper);
+}
+#recorrido .service-phases.is-guided::before,
+#recorrido .service-phases.is-guided::after {
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+}
+#recorrido .service-phases.is-guided::before {
+  left:calc(var(--axis) - 1px);top:var(--mid);width:2px;height:var(--length);
+  background:linear-gradient(180deg,var(--teal),var(--accent)) no-repeat 0 0 / 100% var(--travel),#c2d8d0;
+}
+#recorrido .service-phases.is-guided::after {
+  left:calc(var(--axis) - 4px);top:calc(var(--mid) - 4px);width:8px;height:8px;
+  border-radius:50%;background:#20b5a6;transform:translateY(var(--travel));
+  box-shadow:0 0 0 4px #2ec4b624,0 0 9px #2ec4b683;
+}
+#recorrido .service-phases li.is-past::before {
+  color:var(--teal);background:#d9f3ea;border-color:#56b7a8;
+}
+#recorrido .service-phases li.is-current::before {
+  color:#fff;background:var(--teal);border-color:var(--teal);
+  box-shadow:0 0 0 2px var(--paper),0 0 0 4px #2ec4b657,0 0 16px #2ec4b639;
+}
+#recorrido .service-phases li.is-current h3 {color:var(--teal)}
+@media(max-width:700px) {
+  #recorrido .service-phases {--axis:9px;--radius:15px}
+  #recorrido .service-phases li:not(:last-child)::after {left:34px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  #recorrido .service-phases li::before {transition:background-color .2s,color .2s,border-color .2s,box-shadow .25s}
+  #recorrido .service-phases li h3 {transition:color .2s}
+}
