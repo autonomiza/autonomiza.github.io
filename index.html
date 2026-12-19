@@ -8,8 +8,40 @@
 <meta property="og:image" content="https://autonomiza.es/assets/autonomiza-compartir.jpg?v=9ab55a5478">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Entramos en tu empresa, vemos dónde se atasca y lo dejamos funcionando mejor. Desde Miranda de Ebro, con más de 20 años en automatización y mantenimiento industrial."><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/recursos-v2/web.css?v=bcf2b407f6cd"><script defer src="/recursos-v2/web.js?v=43e88b9442a3"></script><link rel="stylesheet" href="/recursos-v2/selector-casos.css?v=5c1ac0528501"><link rel="stylesheet" href="/recursos-v2/regreso.css?v=3c3456040feb"><script defer src="/recursos-v2/regreso.js?v=e03f1ec773e6"></script><script defer src="/recursos-v2/selector-casos.js?v=8f3440934b74"></script><style>
+/* Portada a dos columnas. El bloque de servicios acaba a la altura del vídeo. */
 @media (width > 700px) {
-  .home > .hero { align-items: start; }
+  .home > .hero {
+    align-items: stretch;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    column-gap: clamp(30px, 4.7vw, 66px);
+  }
+  .home > .hero > div:first-child {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  .home > .hero h1 {
+    max-width: none;
+    font-size: clamp(2.15rem, 4.25vw, 3.52rem);
+    text-wrap: balance;
+  }
+  .home > .hero .lead { max-width: 52ch; }
+  .home > .hero > .panel {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(22px, 2.25vw, 34px) clamp(22px, 2.55vw, 36px);
+  }
+  .home > .hero > .panel h2 { margin-bottom: 6px; }
+  .home > .hero > .panel > a:not(:last-child) {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: clamp(14px, 1.5vw, 23px);
+    border-bottom: 1px solid rgb(8 102 95 / 16%);
+  }
+  .home > .hero > .panel > a:last-child { padding-top: clamp(15px, 1.65vw, 25px); }
 }
 .home.block { padding-block-end: clamp(20px, 4vw, 40px); }
 .home.block + .start-cases { padding-block-start: clamp(20px, 4vw, 40px); }
