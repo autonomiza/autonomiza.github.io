@@ -12,11 +12,12 @@
 
 .barras-inferiores{position:fixed;inset:auto 0 0;z-index:2}
 .barras-inferiores .movil{position:static}
-#medicion{color:var(--tinta);background:var(--papel);border-top:1px solid var(--linea);padding:10px clamp(16px,4vw,48px)}
+#preferencias{font:inherit}
+#medicion{max-height:calc(65dvh - 68px - env(safe-area-inset-bottom));overflow-y:auto;color:var(--tinta);background:var(--papel);border-top:1px solid var(--linea);padding:10px clamp(16px,4vw,48px)}
 #medicion:not([hidden]){display:flex;align-items:center;justify-content:center;gap:12px 24px}
 #medicion h2{font-size:.92rem;line-height:1.3;letter-spacing:normal}
 #medicion p{font-size:.86rem;line-height:1.35;margin:2px 0 0}
-#medicion .acciones{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+#medicion .acciones{flex-shrink:0;display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 #medicion button{justify-self:stretch;min-height:44px;padding:6px 16px;font-size:.88rem}
 body:has(#medicion:not([hidden])){padding-bottom:var(--alto-barras)}
 @media(max-width:760px){#medicion:not([hidden]){display:grid;gap:7px;justify-content:stretch}#medicion{padding:9px 18px}}
@@ -31,8 +32,8 @@ body:has(#medicion:not([hidden])){padding-bottom:var(--alto-barras)}
 <section class="precio" aria-label="Precio"><h2>Recordatorios por WhatsApp</h2><p>Desde <strong>350 €</strong> + IVA <small>Puesta en marcha</small></p><p><strong>49 €/mes</strong><small>Supervisión y soporte · Sin permanencia</small></p><p>Los mensajes de Meta se cobran aparte.</p><p><strong>Lista de espera opcional</strong><small>La oferta automática de huecos tiene presupuesto propio.</small></p></section>
 <section class="contacto" id="consulta"><div><h2>¿Lo vemos con tu agenda?</h2><p>Cuéntanos cómo avisas hoy a tus clientes. Iván revisará contigo qué haría falta para montarlo en tu negocio.</p><div class="acciones"><a class="boton" href="https://wa.me/34745041754?text=Hola%2C%20Iv%C3%A1n.%20Quiero%20ver%20c%C3%B3mo%20funcionar%C3%ADan%20los%20recordatorios%20en%20mi%20agenda." data-umami-event="citas_whatsapp_pie"><img src="/assets/whatsapp-blanco-oficial.svg" width="18" height="18" alt="">Escribir a Iván</a><a class="llamar" href="tel:+34745041754" data-umami-event="citas_llamar_pie">745 04 17 54</a></div></div>
 <form id="contact-form" method="post"><div class="par"><label>Tu nombre<input name="nombre" autocomplete="given-name" required minlength="2" maxlength="60"></label><label>Tu correo<input type="email" name="correo" autocomplete="email" required maxlength="120"></label></div><label>Tipo de negocio<select name="negocio" required><option value="">Selecciona tu actividad</option><option value="clinica">Clínica o consulta</option><option value="comercio">Peluquería, estética o comercio</option><option value="oficina">Otro negocio con citas</option></select></label><label>¿Cómo gestionas las citas?<textarea name="tarea" required minlength="3" maxlength="430" rows="2"></textarea></label><input class="trap" name="empresa_web" tabindex="-1" aria-hidden="true" autocomplete="off"><label class="check"><input type="checkbox" required name="acepta"><span>He leído la <a href="/politica-de-privacidad" target="_blank" rel="noopener">política de privacidad</a> y acepto que Iván use estos datos para responderme.</span></label><button type="submit" disabled>Enviar consulta</button><span role="status" aria-live="polite"></span></form></section></main>
-<footer>Autonomiza · Miranda de Ebro · <button type="button" id="preferencias" style="background:none;color:inherit;text-decoration:underline;padding:4px">Preferencias de medición</button></footer>
-<div class="barras-inferiores"><section id="medicion" hidden aria-labelledby="titulo-medicion"><div><h2 id="titulo-medicion">Medición de anuncios</h2><p>¿Permites que Google Ads use cookies para medir si un anuncio ha generado un contacto?</p></div><div class="acciones"><button type="button" value="no">Rechazar</button><button type="button" value="si">Aceptar</button></div></section><nav class="movil" aria-label="Contacto rápido"><div class="acciones"><a class="boton" href="https://wa.me/34745041754?text=Hola%2C%20Iv%C3%A1n.%20Quiero%20ver%20c%C3%B3mo%20funcionar%C3%ADan%20los%20recordatorios%20en%20mi%20agenda." data-umami-event="citas_whatsapp_barra_movil"><img src="/assets/whatsapp-blanco-oficial.svg" width="18" height="18" alt="">WhatsApp</a><a class="llamar" href="tel:+34745041754" data-umami-event="citas_llamar_barra_movil">Llamar</a></div></nav></div>
+<footer>Autonomiza · Miranda de Ebro · <a href="/aviso-legal">Aviso legal</a> · <a href="/politica-de-privacidad">Política de privacidad</a> · <button type="button" id="preferencias" style="background:none;color:inherit;text-decoration:underline;padding:4px">Preferencias de medición</button></footer>
+<div class="barras-inferiores"><section id="medicion" hidden aria-labelledby="titulo-medicion"><div><h2 id="titulo-medicion">Medición de anuncios</h2><p>Autonomiza quiere usar cookies propias y de Google para saber si un anuncio ha generado un contacto. Solo se activan si aceptas. Puedes cambiar de opinión en «Preferencias de medición», al pie de esta página. <a href="/politica-de-privacidad#cookies">Más información sobre las cookies</a></p></div><div class="acciones"><button type="button" value="no">Rechazar</button><button type="button" value="si">Aceptar</button></div></section><nav class="movil" aria-label="Contacto rápido"><div class="acciones"><a class="boton" href="https://wa.me/34745041754?text=Hola%2C%20Iv%C3%A1n.%20Quiero%20ver%20c%C3%B3mo%20funcionar%C3%ADan%20los%20recordatorios%20en%20mi%20agenda." data-umami-event="citas_whatsapp_barra_movil"><img src="/assets/whatsapp-blanco-oficial.svg" width="18" height="18" alt="">WhatsApp</a><a class="llamar" href="tel:+34745041754" data-umami-event="citas_llamar_barra_movil">Llamar</a></div></nav></div>
 <script>
 const clave = 'autonomiza-consentimiento-ads-v1';
 const aviso = document.querySelector('#medicion');
@@ -59,8 +60,59 @@ function aplicarGoogle() {
   ads.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18628899708';
   document.head.append(ads);
 }
+// Solo datos de atribución de este sitio. Nunca registrar identificadores ni valores.
+function cookiesAds() {
+  return document.cookie.split(';').map(c => c.trim().split('=')[0])
+    .filter(nombre => nombre.startsWith('_gcl_'));
+}
+function limpiarAds() {
+  let total, local;
+  try {
+    const cookies = cookiesAds();
+    total = cookies.length;
+    for (const nombre of cookies) {
+      const borrar = nombre + '=; Max-Age=0; Path=/; Secure';
+      document.cookie = borrar;
+      document.cookie = borrar + '; Domain=autonomiza.es';
+    }
+  } catch { /* Cookies bloqueadas. */ }
+  try {
+    local = Number(localStorage.getItem('_gcl_ls') !== null);
+    localStorage.removeItem('_gcl_ls');
+  } catch { /* Almacenamiento local bloqueado. */ }
+  if (total !== undefined && local !== undefined) {
+    const quedan = cookiesAds().length;
+    const quedaLocal = Number(localStorage.getItem('_gcl_ls') !== null);
+    console.info('Medición de anuncios · cookies _gcl_: ' + total + ' → ' + quedan +
+      ' · _gcl_ls: ' + local + ' → ' + quedaLocal);
+  }
+}
+function retirarMedicion() {
+  if (cargado) aplicarGoogle();
+  limpiarAds();
+  // Descargar también las etiquetas ya iniciadas o en tránsito.
+  if (cargado) location.reload();
+}
 if (permiso === 'si') aplicarGoogle();
-else if (permiso !== 'no') aviso.hidden = false;
+else if (permiso === 'no') limpiarAds();
+else aviso.hidden = false;
+
+// Respetar la retirada desde otra pestaña o al volver desde la caché del navegador.
+function revisarPermiso() {
+  try {
+    const actual = localStorage.getItem(clave);
+    if (actual === 'si') return;
+    permiso = actual;
+  } catch { return; }
+  aviso.hidden = permiso === 'no';
+  retirarMedicion();
+}
+window.addEventListener('storage', e => {
+  if (e.key === clave || e.key === null) revisarPermiso();
+});
+window.addEventListener('pageshow', e => {
+  if (e.persisted) revisarPermiso();
+});
 const barras = aviso.parentElement;
 new ResizeObserver(() => {
   document.body.style.setProperty('--alto-barras', barras.offsetHeight + 'px');
@@ -75,8 +127,13 @@ preferencias.addEventListener('click', () => {
 aviso.addEventListener('click', e => {
   if (!e.target.matches('button[value]')) return;
   permiso = e.target.value;
-  try { localStorage.setItem(clave, permiso); } catch {}
-  aplicarGoogle();
+  try { localStorage.setItem(clave, permiso); } catch {
+    if (permiso === 'no') {
+      try { localStorage.removeItem(clave); } catch {}
+    }
+  }
+  if (permiso === 'si') aplicarGoogle();
+  else retirarMedicion();
   aviso.hidden = true;
   if (abiertoDesdePie) preferencias.focus({preventScroll:true});
   abiertoDesdePie = false;
